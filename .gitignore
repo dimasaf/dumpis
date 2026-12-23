@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.local
+dist-check/
+docs/performance/runs/
+
+.DS_Store
+/.agents/backup/
+.env
+.env.*
+!.env.example

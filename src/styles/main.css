@@ -1,0 +1,819 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+:root {
+  font:
+    14px/20px 'Geist Variable',
+    sans-serif;
+  color-scheme: dark;
+  --canvas: #242428;
+  --surface: rgb(41 41 46/0.96);
+  --line: #ffffff17;
+  --ink: #f1f1f3;
+  --muted: #b5b5be;
+  --active: #ffffff1c;
+  --focus: #e8b99d;
+  --edge: #85858b;
+  --edge-hover: #d4d4d8;
+  --shadow: 0 4px 12px #0003, 0 12px 32px #0002;
+  --panel-radius: 14px;
+  --speed: 150ms;
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+body,
+main,
+#root,
+.surface {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+main {
+  position: fixed;
+  inset: 0;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  transition:
+    background-color var(--speed),
+    color var(--speed),
+    opacity var(--speed);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+svg {
+  flex-shrink: 0;
+}
+::selection {
+  background: #d9a68055;
+}
+.muted {
+  color: var(--muted);
+}
+.overview {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 16px;
+  max-height: 65vh;
+  overflow: auto;
+  pointer-events: none;
+}
+.overview .row {
+  gap: 12px;
+  min-height: 32px;
+}
+.overview .row span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.surface {
+  background-image: radial-gradient(circle, #ffffff0f 1px, transparent 1.2px);
+}
+.surface .react-flow {
+  --xy-background-color: transparent;
+  --xy-selection-background-color: #e8b99d15;
+  --xy-selection-border: 1px solid #e8b99d99;
+  --xy-edge-stroke: var(--edge);
+  --xy-edge-stroke-width: 1.5;
+  --xy-connectionline-stroke: var(--edge-hover);
+  --xy-connectionline-stroke-width: 1.5;
+}
+.surface .react-flow__pane {
+  cursor: default;
+}
+.surface.note .react-flow__pane {
+  cursor: crosshair;
+}
+.surface .react-flow__pane.dragging {
+  cursor: grabbing;
+}
+.edge-arrow {
+  fill: none;
+  stroke: #aaaab0;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: var(--edge-hover);
+}
+.welcome {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  left: 54%;
+  top: 51%;
+  translate: -50% -50%;
+  text-align: center;
+  width: max-content;
+  max-width: 92vw;
+}
+.welcome h1 {
+  font:
+    500 24px/32px 'Geist Variable',
+    sans-serif;
+  letter-spacing: -0.45px;
+}
+.welcome p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 24px;
+  margin-top: 8px;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+.side {
+  position: fixed;
+  bottom: 20px;
+  left: 24px;
+  width: 232px;
+  max-height: min(80dvh, calc(100dvh - 64px));
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+}
+.side.collapsed {
+  width: auto;
+}
+.sidebar-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  padding: 8px;
+}
+.row,
+.nav,
+.icon,
+.bar,
+.exit,
+.small,
+.group-label,
+footer,
+header,
+.save {
+  display: flex;
+  align-items: center;
+}
+.row,
+.nav,
+.icon,
+.small {
+  border-radius: 8px;
+}
+.row {
+  gap: 2px;
+}
+.nav {
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  min-height: 34px;
+  gap: 12px;
+  padding: 6px 10px;
+  text-align: left;
+}
+.icon {
+  min-width: 32px;
+  height: 32px;
+  justify-content: center;
+}
+.nav:hover,
+.small:hover,
+.icon:hover,
+.exit:hover,
+.dialog button:not(.save):hover {
+  background-color: #ffffff0e;
+}
+.active,
+.active:hover {
+  background-color: var(--active);
+}
+.reveal {
+  opacity: 0;
+}
+.row:hover .reveal,
+.reveal:focus-visible {
+  opacity: 1;
+}
+.search .muted,
+.ideas,
+.small,
+.zoom,
+.status {
+  font-size: 12px;
+  line-height: 18px;
+}
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 8px 8px 4px;
+}
+.ideas {
+  justify-content: space-between;
+  padding-left: 10px;
+  color: var(--muted);
+}
+.ideas button {
+  color: var(--ink);
+}
+.group-list .row[draggable] .nav {
+  cursor: grab;
+}
+.group-list .nav[aria-pressed='true'] {
+  font-weight: 600;
+}
+main:has(.react-flow__node.dragging) [data-drop-group]:hover {
+  background: var(--active);
+  outline: 1px solid var(--focus);
+}
+.crumbs {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  max-width: min(62vw, 680px);
+  display: flex;
+  gap: 4px;
+  padding: 4px 10px;
+  align-items: center;
+}
+.crumbs .small {
+  min-width: 0;
+  color: var(--muted);
+  gap: 6px;
+}
+.crumbs .small:hover {
+  color: var(--ink);
+}
+.crumbs:has(+ .exit) {
+  max-width: calc(50vw - 118px);
+}
+.portal-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+}
+.portal-title .muted {
+  font-size: 14px;
+  line-height: 20px;
+}
+.results .nav .muted {
+  max-width: 42%;
+  font-size: 12px;
+}
+.group-list {
+  min-height: 0;
+  overflow: auto;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  margin: 0 4px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.group-label {
+  position: absolute;
+  max-width: 120px;
+  gap: 6px;
+  min-height: 28px;
+  translate: 0 -100%;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.bar {
+  padding: 6px;
+  gap: 4px;
+  width: max-content;
+}
+.sidebar-dock,
+.tools,
+.zoom {
+  height: 50px;
+  flex-shrink: 0;
+}
+.tools,
+.zoom {
+  position: fixed;
+  bottom: 20px;
+}
+.tools,
+.exit {
+  left: 50%;
+  translate: -50% 0;
+}
+.tools {
+  gap: 10px;
+  padding: 7px 10px;
+}
+.tools button {
+  width: 34px;
+  height: 34px;
+}
+.zoom {
+  right: 24px;
+  padding: 4px 6px;
+}
+.zoom button[aria-label='Reset zoom'] {
+  min-width: 42px;
+  font-variant-numeric: tabular-nums;
+}
+.exit {
+  position: absolute;
+  gap: 12px;
+  top: 20px;
+  padding: 8px 12px;
+}
+kbd {
+  display: inline-block;
+  background: var(--active);
+  border-radius: 5px;
+  padding: 2px 6px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+}
+.status {
+  position: absolute;
+  bottom: 12px;
+  left: 24px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.status.panel {
+  z-index: 1;
+  padding: 12px;
+  bottom: 80px;
+  color: var(--ink);
+}
+.status.save-status {
+  top: 20px;
+  right: 24px;
+  bottom: auto;
+  left: auto;
+  flex-wrap: wrap;
+  max-width: calc(100% - 48px);
+}
+.status button {
+  color: var(--focus);
+  text-decoration: underline;
+}
+.canvas-controls {
+  transition: opacity var(--speed);
+}
+.canvas-controls.idle:not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+}
+.restore {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  padding: 6px 10px;
+}
+.card {
+  position: relative;
+  min-height: 58px;
+  border-radius: 10px;
+  box-shadow:
+    0 4px 12px #0002,
+    0 8px 24px #0001;
+  border: 1px solid var(--line);
+  padding: 16px;
+  font-size: 15px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.card.image {
+  padding: 6px;
+}
+.card.image p,
+.card.image textarea {
+  padding: 6px 8px 2px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.card.text {
+  border-color: transparent;
+  box-shadow: none;
+}
+.selected .card,
+.card.editing,
+.card.highlight {
+  border-color: var(--focus);
+}
+.react-flow__node:focus-visible .card {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.card .summary {
+  max-height: 100%;
+  overflow: hidden;
+}
+.card[data-detail='title'] .summary {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.card h1,
+.card h2,
+.card h3 {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.card ul {
+  list-style: disc;
+}
+.card ol {
+  list-style: decimal;
+}
+.card ul,
+.card ol {
+  padding-left: 20px;
+}
+.card ul[data-type='taskList'] {
+  list-style: none;
+  padding: 0;
+}
+.card ul[data-type='taskList'] > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.card li > div {
+  min-width: 0;
+}
+.card input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--focus);
+  vertical-align: -2px;
+  cursor: pointer;
+}
+.card a {
+  color: #f0cfba;
+  text-decoration: underline;
+}
+.card.link a {
+  color: inherit;
+  text-decoration: none;
+}
+.card pre {
+  white-space: pre-wrap;
+}
+.card code {
+  font-size: 0.9em;
+  background: #0003;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.card blockquote {
+  border-left: 2px solid var(--muted);
+  padding-left: 8px;
+}
+.card img {
+  width: 100%;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+.photo {
+  max-width: 100%;
+  margin-inline: auto;
+}
+.photo > div {
+  overflow: hidden;
+  border-radius: 6px;
+  background: #ffffff09;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.card.note .photo {
+  margin-block: 12px;
+}
+.editable-image {
+  position: relative;
+}
+.editable-image .remove-image {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+.photo figcaption,
+.images .muted {
+  font:
+    14px/20px 'Geist Variable',
+    sans-serif;
+  color: var(--muted);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.images form + form {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.images input[type='range'] {
+  display: block;
+  accent-color: var(--focus);
+}
+.images .photo > div {
+  max-height: 30vh;
+  margin: auto;
+}
+.card textarea,
+.card .tiptap {
+  outline: none;
+  cursor: text;
+  width: 100%;
+  min-height: 24px;
+  resize: none;
+  display: block;
+  overflow: hidden;
+}
+.card .tiptap {
+  white-space: pre-wrap;
+}
+.card .tiptap p:only-child:empty::before {
+  content: '';
+  display: inline-block;
+}
+.endpoint {
+  visibility: hidden;
+  border: 1px solid transparent;
+  pointer-events: none;
+}
+.endpoint .react-flow__handle,
+.card .react-flow__handle {
+  background: var(--focus);
+  border-radius: 50%;
+  border: 2px solid var(--canvas);
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transition: opacity var(--speed);
+}
+.card:hover .react-flow__handle,
+.connect .react-flow__handle,
+.react-flow__node:focus-within .react-flow__handle,
+.surface:has(.connectingfrom) .react-flow__handle {
+  opacity: 1;
+}
+.resize {
+  position: absolute;
+  bottom: 0;
+  right: -7px;
+  height: 26px;
+  width: 16px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.resize:after {
+  content: '';
+  display: block;
+  margin: auto;
+  background: var(--focus);
+  width: 3px;
+  height: 14px;
+  box-shadow: 0 0 0 1px var(--canvas);
+  border-radius: 4px;
+}
+.cardbar {
+  position: absolute;
+  translate: -50% -100%;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 10px;
+}
+.cardbar.below {
+  translate: -50% 0;
+  flex-direction: column;
+}
+.cardbar i {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  margin: 0 4px;
+}
+.swatch,
+.palette span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #ffffff99;
+  display: grid;
+  place-items: center;
+  color: #252529;
+}
+.palette button:first-child span {
+  color: var(--ink);
+}
+.palette button.active {
+  background: transparent;
+}
+.small {
+  padding: 6px;
+  min-height: 32px;
+}
+.dialog {
+  margin: auto;
+  padding: 20px 24px;
+  width: min(480px, 100vw - 32px);
+  max-height: 80vh;
+  overflow: auto;
+}
+.dialog::backdrop,
+.preview::backdrop {
+  background: #08080c66;
+  backdrop-filter: blur(5px);
+}
+.dialog header,
+footer {
+  justify-content: space-between;
+  gap: 12px;
+}
+.dialog header {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+.dialog input:not([hidden]),
+.dialog textarea {
+  width: 100%;
+  padding: 8px 0;
+  font-size: 18px;
+  line-height: 26px;
+  outline: none;
+  resize: none;
+}
+.dialog select {
+  background: #ffffff09;
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 8px;
+  max-width: 75%;
+}
+.dialog option {
+  background: var(--canvas);
+}
+.dialog form {
+  display: grid;
+  gap: 12px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 12px;
+  justify-content: flex-start;
+}
+.save {
+  margin-left: auto;
+  padding: 7px 14px;
+  gap: 6px;
+  background: var(--focus);
+  color: #242428;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.capture {
+  width: min(640px, 100vw - 32px);
+}
+.capture textarea {
+  font-size: 24px;
+  line-height: 32px;
+  min-height: 56px;
+  max-height: 40vh;
+  field-sizing: content;
+}
+.results {
+  margin-top: 12px;
+  max-height: 50vh;
+  overflow: auto;
+}
+.preview {
+  margin: auto;
+  max-height: 95vh;
+  max-width: 96vw;
+  background: transparent;
+}
+.preview img {
+  max-height: 94vh;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+@media (max-width: 900px) {
+  .welcome {
+    left: 50%;
+  }
+}
+.minimap {
+  position: fixed;
+  right: 24px;
+  bottom: 76px;
+  width: 192px;
+  height: 128px;
+  overflow: hidden;
+  cursor: crosshair;
+  padding: 0;
+}
+.dialog.tidy .nav {
+  width: 100%;
+  min-height: 56px;
+  text-align: left;
+}
+.temporary-overview {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #242428;
+  cursor: crosshair;
+}
+.temporary-overview span {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+@media (max-width: 850px) {
+  .zoom {
+    bottom: 84px;
+    right: 12px;
+  }
+  .minimap {
+    bottom: 140px;
+    right: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .side {
+    left: 12px;
+    bottom: 140px;
+    max-height: calc(100dvh - 164px);
+  }
+}
+@media (max-width: 660px) {
+  .cardbar .bar {
+    max-width: 96vw;
+    overflow-x: auto;
+  }
+  .dialog {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+main:has(.react-flow__node.dragging) .cardbar {
+  visibility: hidden;
+}
+.card ul[data-type='taskList'] input {
+  appearance: none;
+  border: 1.5px solid var(--muted);
+  border-radius: 4px;
+  background: transparent;
+}
+.card ul[data-type='taskList'] input:checked {
+  background: var(--focus);
+  border-color: var(--focus);
+}
+.card ul[data-type='taskList'] input:checked::after {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 10px;
+  border: solid #242428;
+  border-width: 0 2px 2px 0;
+  transform: translate(4px, 0) rotate(45deg);
+}
