@@ -1,0 +1,16 @@
+{
+  "revision": "loosely 0.1.0 handoff",
+  "runtime": "bun 1.4.5",
+  "cwd": "/Users/dimasaf/Documents/loosely",
+  "limits": [
+    "Browser-only guarded matrix; see routes.log, per-route measurements and screenshots. Native command evidence is in ../functional. No functional rows in this browser recorder."
+  ],
+  "evidence": [],
+  "learning": [],
+  "verdict": {
+    "status": "inconclusive",
+    "open": [
+      "no evidence rows"
+    ]
+  }
+}

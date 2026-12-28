@@ -1,0 +1,39 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(received).toEqual(expected) // deep equality
+
+- Expected  - 2
++ Received  + 2
+
+  Array [
+-   true,
+-   true,
++   false,
++   false,
+  ]
+    at captureRawStack (/Users/dimasaf/Documents/loosely/node_modules/playwright-core/lib/coreBundle.js:9650:17)
+    at callMatcherAsStep (/Users/dimasaf/Documents/loosely/node_modules/playwright/lib/matchers/expect.js:13346:57)
+    at Object.toEqual (/Users/dimasaf/Documents/loosely/node_modules/playwright/lib/matchers/expect.js:13338:23)
+    at /Users/dimasaf/Documents/loosely/[eval1]:3:1011 {
+  matcherResult: {
+    actual: [ false, false ],
+    expected: [ true, true ],
+    message: 'expect(received).toEqual(expected) // deep equality\n' +
+      '\n' +
+      '- Expected  - 2\n' +
+      '+ Received  + 2\n' +
+      '\n' +
+      '  Array [\n' +
+      '-   true,\n' +
+      '-   true,\n' +
+      '+   false,\n' +
+      '+   false,\n' +
+      '  ]',
+    name: 'toEqual',
+    pass: false
+  }
+}
+
+Node.js v24.22.3

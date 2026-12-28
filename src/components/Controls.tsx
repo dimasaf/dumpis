@@ -4,6 +4,7 @@ import {
   ArrowsOutSimpleIcon,
   CheckIcon,
   CodeIcon,
+  CompassIcon,
   CopyIcon,
   DotsThreeIcon,
   FolderSimpleIcon,
@@ -309,6 +310,15 @@ function CardBar() {
             <Button name="Connect to…" onClick={() => open('connect')}>
               <ArrowUpRightIcon />
             </Button>
+            {!editing && selection.size === 1 && !hasPortal && (
+              <Button
+                name="Serendipity"
+                aria-keyshortcuts="S"
+                onClick={() => open({ serendipity: card, held: false })}
+              >
+                <CompassIcon />
+              </Button>
+            )}
           </>
         )}
         {selection.size === 1 && card.payload.kind === 'image' && (

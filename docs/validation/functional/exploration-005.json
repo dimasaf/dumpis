@@ -1,0 +1,24 @@
+{
+  "observationCapture": "004",
+  "observationArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "audit",
+    "--omit=dev"
+  ],
+  "observed": "found 0 vulnerabilities\n",
+  "hypothesis": "Check included strict TS sources, configs and e2e.",
+  "nextCapture": "005",
+  "nextArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "run",
+    "typecheck"
+  ]
+}

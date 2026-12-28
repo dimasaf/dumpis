@@ -1,0 +1,13 @@
+
+> loosely@0.1.0 test
+> vitest run src
+
+
+ RUN  v5.1.2 /Users/dimasaf/Documents/loosely
+
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  13:05:09
+   Duration  1.98s (import 69%, environment 20%, transform 5%, tests 5%)
+

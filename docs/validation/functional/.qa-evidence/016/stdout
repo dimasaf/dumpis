@@ -1,0 +1,16 @@
+Two existing notes, one labeled two-way connection after reload 1
+{
+  repeat: 1,
+  before: 'translate(0px, 0px) scale(1)',
+  during: 'translate(-265.5px, -97.5px) scale(1.5)',
+  after: 'translate(-265.5px, -97.5px) scale(1.5)',
+  errors: []
+}
+Two existing notes, one labeled two-way connection after reload 2
+{
+  repeat: 2,
+  before: 'translate(0px, 0px) scale(1)',
+  during: 'translate(-265.5px, -97.5px) scale(1.5)',
+  after: 'translate(-265.5px, -97.5px) scale(1.5)',
+  errors: []
+}

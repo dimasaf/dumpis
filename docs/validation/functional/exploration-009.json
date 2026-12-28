@@ -1,0 +1,24 @@
+{
+  "observationCapture": "008",
+  "observationArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "run",
+    "build"
+  ],
+  "observed": "\n> loosely@0.1.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.5 building client environment for production...\ntransforming...\n✓ 5107 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/assets/image-C_nYvnc7.js                                0.60 kB\ndist/index.html                                              0.87 kB │ gzip:   0.39 kB\ndist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB\ndist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB\ndist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB\ndist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB\ndist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB\ndist/assets/flow-DIBhbuCG.css                               11.74 kB │ gzip:   2.20 kB\ndist/assets/index-CnQ_YfIP.css                              19.92 kB │ gzip:   5.76 kB\ndist/assets/rolldown-runtime-BLXQ4ufn.js                     0.77 kB │ gzip:   0.44 kB\ndist/assets/motion-BQklhveM.js                             149.73 kB │ gzip:  52.09 kB\ndist/assets/flow-BeB1za0G.js                               246.79 kB │ gzip:  84.71 kB\ndist/assets/index-CNbNYTWE.js                              428.48 kB │ gzip: 130.35 kB\ndist/assets/editing-CYbtoAWG.js                            440.17 kB │ gzip: 138.97 kB\n\n✓ built in 324ms\n",
+  "hypothesis": "Check 16 real Chromium cases on clean normal build without replacing reference screenshots.",
+  "nextCapture": "009",
+  "nextArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "run",
+    "e2e"
+  ]
+}

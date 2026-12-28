@@ -62,7 +62,10 @@ const CardNode = memo(function CardNode({ data: { view, emit }, selected }: Node
         highlight ? 'highlight' : '',
       ].join(' ')}
       style={{
-        backgroundColor: card.payload.kind === 'text' ? 'transparent' : fill,
+        backgroundColor:
+          card.payload.kind === 'text'
+            ? 'transparent'
+            : `color-mix(in srgb, ${fill} 68%, transparent)`,
         width: preview ?? card.width,
         height: full ? undefined : box.height,
       }}
@@ -113,7 +116,7 @@ const Curve = memo(function Curve(p: EdgeProps<FlowEdge>) {
         labelX={(a.x + 3 * b.x + 3 * c.x + d.x) / 8}
         labelY={(a.y + 3 * b.y + 3 * c.y + d.y) / 8}
         interactionWidth={12}
-        labelBgStyle={{ fill: '#242428' }}
+        labelBgStyle={{ fill: 'var(--canvas)' }}
         labelStyle={{ fill: '#f1f1f3', fontSize: 11 }}
       />
       {direction === 'both' && size >= 2 && (

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "010",
+  "cwd": "/private/var/folders/6f/6d9zzhvj44n73xcmjy4qv4_m0000gn/T/looselyQA.3vXwdtQVKj/ui",
+  "argv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "run",
+    "e2e",
+    "--",
+    "e2e/workspace.spec.ts:26",
+    "e2e/workspace.spec.ts:137"
+  ],
+  "deadline": "/Users/dimasaf/Documents/loosely/docs/validation/functional/.qa-evidence/010/deadline.json",
+  "timing": [
+    {
+      "guard": "qa-deadline",
+      "event": "started",
+      "version": 1,
+      "startedAt": "2026-12-23T06:06:12.152Z",
+      "deadlineAt": "2026-12-23T06:11:12.152Z",
+      "budgetMs": 300000,
+      "observedAt": "2026-12-23T06:06:12.154Z",
+      "remainingMs": 299998,
+      "expired": false
+    },
+    {
+      "guard": "qa-deadline",
+      "event": "finished",
+      "observedAt": "2026-12-23T06:06:22.192Z",
+      "deadlineAt": "2026-12-23T06:11:12.152Z",
+      "timedOut": false,
+      "exitCode": 1
+    }
+  ],
+  "startedAt": "2026-12-23T06:06:12.153Z",
+  "completedAt": "2026-12-23T06:06:22.195Z",
+  "exitCode": 1,
+  "signal": null,
+  "status": "complete",
+  "observation": {
+    "sha256": "9736dade58feebfe883633d638472fd49e8a8e74ee519dff66bf564d24baa7da",
+    "bytes": 4444
+  },
+  "publicOutput": true,
+  "stdout": {
+    "sha256": "cf7c7b37f191b605c2d7cf123645830d0263e2c88ca7ef483483b8f8b2b09028",
+    "bytes": 4353
+  },
+  "stderr": {
+    "sha256": "ba4238880d2506af69f6ac2db2f0559370157756544bdd73407154e14bf3d6c6",
+    "bytes": 516
+  }
+}

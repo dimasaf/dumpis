@@ -322,7 +322,8 @@ function PlainEditor({ card, value }: { card: Card; value: string }) {
     />
   )
 }
-export const Content = memo(function Content({ view }: { view: CardView }) {
+type ContentView = Pick<CardView, 'card' | 'detail' | 'editing' | 'childCount'>
+export const Content = memo(function Content({ view }: { view: ContentView }) {
   const { card, detail, editing } = view,
     p = card.payload
   if (detail === 'block' || detail === 'groups') return null

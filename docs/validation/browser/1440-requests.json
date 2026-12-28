@@ -1,0 +1,660 @@
+[
+  {
+    "url": "http://127.0.0.1:5173/",
+    "status": 200,
+    "resourceType": "Document",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/@vite/client",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/main.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/@react-refresh",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=4fc98bf9",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/app/App.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/state/workspace.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/styles/main.css",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=3fba6c98",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/vite/dist/client/env.mjs",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/zustand.js?v=e08d40d9",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/domain/model.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/domain/commands.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/geometry/index.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/storage/repository.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/storage/queue.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react.js?v=3fba6c98",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@phosphor-icons_react.js?v=8345a769",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/motion_react.js?v=5e3a767f",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/renderers/presenter.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/renderers/react-flow/index.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/components/Controls.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/components/Sidebar.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/components/Dialogs.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/app/keyboard.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/rolldown-runtime-nwr4M8im.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-CMum_NdB.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/rbush.js?v=1e31d92a",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom-CWKYSX3j.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/dexie.js?v=08dd7633",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@xyflow_react.js?v=ae240be3",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/@xyflow/react/dist/base.css",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/editor/Content.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/editor/images.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@tiptap_react.js?v=0753f34b",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@tiptap_starter-kit.js?v=4d82deb6",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@tiptap_extension-task-list.js?v=38da709b",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@tiptap_extension-task-item.js?v=d82cbdd1",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@tiptap_extension-image.js?v=b20c8cf0",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom.js?v=3fba6c98",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/workers/image.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/jsx-runtime-Dozsk3BO.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/measure-dWyFL06k.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/MeasureLayout-BLAnEvrU.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/dist-EtdYJ4XN.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/dist-DkdI4Ds7.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
+    "status": 200,
+    "resourceType": "Font",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/capture",
+    "status": 200,
+    "resourceType": "Document",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/@vite/client",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/main.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/@react-refresh",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=4fc98bf9",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/app/App.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/state/workspace.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/styles/main.css",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=3fba6c98",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/rolldown-runtime-nwr4M8im.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-CMum_NdB.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom-CWKYSX3j.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/vite/dist/client/env.mjs",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react.js?v=3fba6c98",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@phosphor-icons_react.js?v=8345a769",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/motion_react.js?v=5e3a767f",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/renderers/presenter.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/renderers/react-flow/index.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/components/Controls.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/components/Sidebar.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/components/Dialogs.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/app/keyboard.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/zustand.js?v=e08d40d9",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/domain/model.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/domain/commands.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/geometry/index.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/storage/repository.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/storage/queue.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/measure-dWyFL06k.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/MeasureLayout-BLAnEvrU.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/jsx-runtime-Dozsk3BO.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@xyflow_react.js?v=ae240be3",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/@xyflow/react/dist/base.css",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/editor/Content.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/editor/images.tsx",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/rbush.js?v=1e31d92a",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/dexie.js?v=08dd7633",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@tiptap_react.js?v=0753f34b",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@tiptap_starter-kit.js?v=4d82deb6",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@tiptap_extension-task-list.js?v=38da709b",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@tiptap_extension-task-item.js?v=d82cbdd1",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@tiptap_extension-image.js?v=b20c8cf0",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom.js?v=3fba6c98",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/src/workers/image.ts",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/dist-EtdYJ4XN.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/.vite/deps/dist-DkdI4Ds7.js?v=78a5cc94",
+    "status": 200,
+    "resourceType": "Script",
+    "failure": null,
+    "errorText": null
+  },
+  {
+    "url": "http://127.0.0.1:5173/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
+    "status": 200,
+    "resourceType": "Font",
+    "failure": null,
+    "errorText": null
+  }
+]

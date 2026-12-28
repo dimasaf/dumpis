@@ -1,0 +1,29 @@
+Control [
+  [ 'H2', 'Music playerWhat if it felt like an old radio?' ],
+  [ 'P', '' ]
+]
+Meta [
+  [ 'H2', 'Music player' ],
+  [ 'P', 'What if it felt like an old radio?' ],
+  [ 'STRONG', 'What if it felt like an old radio?' ]
+]
+before/after {
+  x: 648,
+  y: 354.0000305175781,
+  width: 397.2000732421875,
+  height: 110.39999389648438
+} {
+  x: 648,
+  y: 354.0000305175781,
+  width: 397.2000732421875,
+  height: 110.39999389648438
+}
+[
+  [ 'EM', 'Italic' ],
+  [ 'CODE', 'Code' ],
+  [ 'S', 'Strike' ],
+  [ 'A', 'Radio' ],
+  [ 'LI', 'List' ],
+  [ 'LI', 'Check me' ]
+]
+production problems []

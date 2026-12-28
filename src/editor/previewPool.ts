@@ -4,6 +4,8 @@ export type Tier = 128 | 512 | 1024 | 'original'
 type Lease = { url: string; ratio: number; release: () => void }
 type Preview = {
   key: string
+  workspaceId: string
+  id: string
   image: HTMLImageElement
   ratio: number
   bytes: number
@@ -49,6 +51,62 @@ export function previewStats() {
     running,
     queued: queue.size,
   }
+}
+
+/** Read only decoded local previews, with one readback for the entire strip. */
+export function previewTones(workspaceId: string): Map<string, number> {
+  const tones = new Map<string, number>()
+  const images = new Map<string, HTMLImageElement>()
+  for (const preview of cache.values()) {
+    if (preview.workspaceId === workspaceId) images.set(preview.id, preview.image)
+  }
+  if (!images.size) return tones
+
+  const size = 8
+  const strip = document.createElement('canvas')
+  strip.width = size
+  strip.height = size * images.size
+  const context = strip.getContext('2d')
+  if (!context) return tones
+  let y = 0
+  for (const image of images.values()) {
+    try {
+      context.drawImage(image, 0, y, size, size)
+    } catch (error) {
+      if (!(error instanceof DOMException) || error.name !== 'InvalidStateError') throw error
+    }
+    y += size
+  }
+  let pixels: Uint8ClampedArray
+  try {
+    pixels = context.getImageData(0, 0, size, strip.height).data
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'SecurityError') return tones
+    throw error
+  }
+  let i = 0
+  for (const id of images.keys()) {
+    let red = 0
+    let green = 0
+    let blue = 0
+    let alpha = 0
+    const end = i + size * size * 4
+    for (; i < end; i += 4) {
+      const weight = pixels[i + 3]
+      red += pixels[i] * weight
+      green += pixels[i + 1] * weight
+      blue += pixels[i + 2] * weight
+      alpha += weight
+    }
+    if (alpha) {
+      const rgb =
+        (Math.round(red / alpha) << 16) |
+        (Math.round(green / alpha) << 8) |
+        Math.round(blue / alpha)
+      tones.set(id, rgb)
+    }
+  }
+  return tones
 }
 
 function revoke(image: HTMLImageElement) {
@@ -104,6 +162,8 @@ async function load(job: Job) {
     if (!waiters.size) return
     const preview: Preview = {
       key,
+      workspaceId,
+      id,
       image,
       ratio: photo.width / photo.height,
       bytes: image.naturalWidth * image.naturalHeight * 4,

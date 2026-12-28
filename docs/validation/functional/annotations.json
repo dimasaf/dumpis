@@ -1,0 +1,22 @@
+{
+  "revision": "loosely 0.1.0 handoff, normal HTML SHA-256 a4802eaf33b224a560daad63992d547c31bc6f87662469a93620b98ea3333679",
+  "limits": ["Commands used Nix Node 24.22.3; recorder runtime is not Node.", "Chromium only. Normal preview and synthetic data; 009 and 010 used a disposable test working directory.", "013 and 014 use separate RESULTS paths, text only and callback timing proxies. No search or physical presentation samples."],
+  "evidence": [
+    {"capture":"001","command":"npm ci","contract":"Frozen install","expected":"Install locked dependencies","classification":"pass"},
+    {"capture":"002","command":"npm ls --all","contract":"Dependency tree","expected":"No missing required or invalid peers","classification":"pass"},
+    {"capture":"003","command":"npm audit","contract":"All packages","expected":"No reported advisories","classification":"pass"},
+    {"capture":"004","command":"npm audit --omit=dev","contract":"Runtime packages","expected":"No reported advisories","classification":"pass"},
+    {"capture":"005","command":"npm run typecheck","contract":"Strict TS","expected":"Exit 0","classification":"pass"},
+    {"capture":"006","command":"npm run lint","contract":"ESLint and boundaries","expected":"Exit 0","classification":"pass"},
+    {"capture":"007","command":"npm test","contract":"Vitest baseline","expected":"14 passed","classification":"pass"},
+    {"capture":"008","command":"npm run build","contract":"Production assets","expected":"Exit 0","classification":"pass"},
+    {"capture":"009","command":"npm run e2e","contract":"Chromium baseline","expected":"16 passed","classification":"fail"},
+    {"capture":"010","command":"npm run e2e -- e2e/workspace.spec.ts:26 e2e/workspace.spec.ts:137","contract":"Two unmodified formatting cases","expected":"Both pass","classification":"fail"},
+    {"capture":"011","command":"node --input-type=module -e (see receipt 011)","contract":"Native Mac formatting and layout round trip","expected":"Marks, coordinates, width and zoom restored","classification":"pass"},
+    {"capture":"012","command":"node --input-type=module -e (see receipt 012)","contract":"Fixture plans","expected":"Deterministic for eight combinations with valid counts and references","classification":"pass"},
+    {"capture":"013","command":"RESULTS=docs/validation/results/smoke SIZES=Small LAYOUTS=spread RUNS=1 DURATION=1000 npm run benchmark","contract":"Text smoke execution","expected":"One recorded result after warm-up","classification":"pass"},
+    {"capture":"014","command":"RESULTS=docs/validation/results/full npm run benchmark","contract":"Default text replay execution","expected":"20 measured samples after four warm-ups","classification":"pass"},
+    {"capture":"015","command":"npm run build","contract":"Normal production restoration","expected":"Exit 0 and normal build output","classification":"pass"},
+    {"capture":"016","command":"node --input-type=module -e (see receipt 016)","contract":"Labeled connection on reload and camera after focus on a newly created active group","expected":"Two-way edge restored; Esc restores pre-focus transform twice","classification":"product-defect"}
+  ]
+}

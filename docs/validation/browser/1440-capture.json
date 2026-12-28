@@ -1,0 +1,27 @@
+{
+  "dialog": {
+    "bottom": 549,
+    "height": 198,
+    "left": 400,
+    "right": 1040,
+    "top": 351,
+    "width": 640,
+    "x": 400,
+    "y": 351
+  },
+  "dpr": 1,
+  "focus": "Thought",
+  "font": "\"Geist Variable\", sans-serif",
+  "grid": "36px 36px",
+  "height": 900,
+  "loaded": [
+    "Geist Variable"
+  ],
+  "overflow": [
+    0,
+    -900
+  ],
+  "platform": "MacIntel",
+  "url": "/capture",
+  "width": 1440
+}

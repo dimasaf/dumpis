@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-23",
+  "url": "http://127.0.0.1:5173/",
+  "healthScore": 98,
+  "issues": [{"id":"F2","title":"Esc leaves the camera framed on a newly created active group","severity":"medium","category":"functional"}],
+  "categoryScores": {"console":100,"links":100,"visual":100,"functional":92,"ux":100,"content":100,"accessibility":100,"performance":null},
+  "scope":"Provisional browser-only, two routes and tested controls. No full accessibility audit, exact scene parity or physical presentation assessment. Excludes test harness failures."
+}

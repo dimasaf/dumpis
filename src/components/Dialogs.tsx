@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { PlusIcon } from '@phosphor-icons/react'
 import { Tidy } from './Tidy'
 import { base, groupBlue, title, type Group } from '../domain/model'
@@ -26,6 +26,7 @@ import { Capture } from './Capture'
 import { Backup } from './Backup'
 import { ImageActions } from './ImageActions'
 import { Search } from './Search'
+import { Serendipity } from './Serendipity'
 import { SubcanvasForm } from './Subcanvas'
 
 function close() {
@@ -177,14 +178,17 @@ export function Dialogs() {
   const panel = useBoard((s) => s.panel),
     ref = useRef<HTMLDialogElement>(null)
   const { scene: graph, groupEdit } = get()
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = ref.current
     if (!node || !panel) return
     node.showModal()
-    node.querySelector<HTMLElement>('input:not([hidden]),textarea')?.focus()
+    if (typeof panel === 'string')
+      node.querySelector<HTMLElement>('input:not([hidden]),textarea')?.focus()
     return () => node.close()
   }, [panel])
   if (!panel) return null
+  if (typeof panel === 'object')
+    return <Serendipity ref={ref} source={panel.serendipity} held={panel.held} close={close} />
   const names = {
     group: groupEdit ? 'Edit group' : 'Create group',
     pack: 'Move to subcanvas',
@@ -268,7 +272,7 @@ export function Dialogs() {
       {panel === 'keys' && (
         <div className="whitespace-pre-line">
           {
-            'N   New note\nEnter   Edit selection\nShift + drag   Select cards\nAlt + drag   Bypass snapping\nCtrl / ⌘ + Shift + T   Tidy up selection\nH   Hide or show controls\nM   Toggle minimap\nHold Z   Overview\nCtrl / ⌘ + [ or ]   Previous or next view\nShift + 1   Fit all\nF   Fit selection\nCtrl / ⌘ + G   Group selection\nCtrl / ⌘ + K   Search\nCtrl / ⌘ + Shift + Space   Quick capture\nCtrl / ⌘ + Z   Undo\nCtrl / ⌘ + Shift + Z   Redo\nEsc   Close or deselect'
+            'N   New note\nEnter   Edit selection\nShift + drag   Select cards\nAlt + drag   Bypass snapping\nCtrl / ⌘ + Shift + T   Tidy up selection\nH   Hide or show controls\nM   Toggle minimap\nHold Z   Overview\nHold S   Serendipity on hovered or selected card\n← / → or scroll   Shuffle discoveries\nCtrl / ⌘ + [ or ]   Previous or next view\nShift + 1   Fit all\nF   Fit selection\nCtrl / ⌘ + G   Group selection\nCtrl / ⌘ + K   Search\nCtrl / ⌘ + Shift + Space   Quick capture\nCtrl / ⌘ + Z   Undo\nCtrl / ⌘ + Shift + Z   Redo\nEsc   Close or deselect'
           }
         </div>
       )}

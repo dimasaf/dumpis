@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "007",
+  "cwd": "/Users/dimasaf/Documents/loosely",
+  "argv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "test"
+  ],
+  "deadline": "/Users/dimasaf/Documents/loosely/docs/validation/functional/.qa-evidence/007/deadline.json",
+  "timing": [
+    {
+      "guard": "qa-deadline",
+      "event": "started",
+      "version": 1,
+      "startedAt": "2026-12-23T06:05:08.401Z",
+      "deadlineAt": "2026-12-23T06:10:08.401Z",
+      "budgetMs": 300000,
+      "observedAt": "2026-12-23T06:05:08.403Z",
+      "remainingMs": 299998,
+      "expired": false
+    },
+    {
+      "guard": "qa-deadline",
+      "event": "finished",
+      "observedAt": "2026-12-23T06:05:11.516Z",
+      "deadlineAt": "2026-12-23T06:10:08.401Z",
+      "timedOut": false,
+      "exitCode": 0
+    }
+  ],
+  "startedAt": "2026-12-23T06:05:08.402Z",
+  "completedAt": "2026-12-23T06:05:11.517Z",
+  "exitCode": 0,
+  "signal": null,
+  "status": "complete",
+  "observation": {
+    "sha256": "b2c4128c9952efbca2818761911988410cd9e38a3fa220ebbb6fd2718b62bfe9",
+    "bytes": 255
+  },
+  "publicOutput": true,
+  "stdout": {
+    "sha256": "116557c7ca6723b0d88f7dd98e59ddf0610c440d1551841dd72a0e8c1deea8bf",
+    "bytes": 239
+  },
+  "stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "observationCapture": "006",
+  "observationArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "run",
+    "lint"
+  ],
+  "observed": "\n> loosely@0.1.0 lint\n> eslint src e2e && node scripts/boundaries.mjs\n\n",
+  "hypothesis": "Check documented 14 Vitest cases.",
+  "nextCapture": "007",
+  "nextArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "test"
+  ]
+}

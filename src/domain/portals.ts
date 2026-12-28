@@ -1,5 +1,5 @@
 import { add, apply, remove, replace, type Command } from './commands'
-import { emptyGraph, type Canvas, type Card, type Graph, type Line } from './model'
+import { emptyGraph, type Canvas, type Card, type Graph } from './model'
 
 export function canvasPath(graph: Graph, id: string): Canvas[] {
   const path: Canvas[] = []
@@ -18,9 +18,7 @@ export function canvasPath(graph: Graph, id: string): Canvas[] {
 }
 
 // Only the scene substitutes portal IDs. The command log always retains the real endpoints.
-function projection(graph: Graph, edge: Line) {
-  const a = graph.nodes[edge.sourceId],
-    b = graph.nodes[edge.targetId]
+export function projection(graph: Graph, a: Card, b: Card) {
   if (a.canvasId === b.canvasId) return { canvasId: a.canvasId, sourceId: a.id, targetId: b.id }
   const source = canvasPath(graph, a.canvasId),
     target = canvasPath(graph, b.canvasId)
@@ -49,7 +47,7 @@ export function canvasScene(graph: Graph, id: string) {
     scene.edges[key] =
       scene.nodes[edge.sourceId] && scene.nodes[edge.targetId]
         ? edge
-        : { ...edge, ...projection(graph, edge) }
+        : { ...edge, ...projection(graph, graph.nodes[edge.sourceId], graph.nodes[edge.targetId]) }
   }
   return scene
 }
@@ -57,7 +55,7 @@ export function canvasScene(graph: Graph, id: string) {
 function rehomeEdges(graph: Graph, cmd: Command) {
   const next = apply(graph, cmd)
   for (const edge of Object.values(graph.edges)) {
-    const { canvasId } = projection(next, edge)
+    const { canvasId } = projection(next, next.nodes[edge.sourceId], next.nodes[edge.targetId])
     if (canvasId !== edge.canvasId) cmd.push(replace(edge, { ...edge, canvasId }))
   }
   return cmd

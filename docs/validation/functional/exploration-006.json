@@ -1,0 +1,24 @@
+{
+  "observationCapture": "005",
+  "observationArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "run",
+    "typecheck"
+  ],
+  "observed": "\n> loosely@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "hypothesis": "Check ESLint and adapter boundaries.",
+  "nextCapture": "006",
+  "nextArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "run",
+    "lint"
+  ]
+}

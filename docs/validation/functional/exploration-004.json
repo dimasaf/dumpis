@@ -1,0 +1,23 @@
+{
+  "observationCapture": "003",
+  "observationArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "audit"
+  ],
+  "observed": "found 0 vulnerabilities\n",
+  "hypothesis": "Distinguish deployed dependencies from development tools.",
+  "nextCapture": "004",
+  "nextArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "audit",
+    "--omit=dev"
+  ]
+}

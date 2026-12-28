@@ -1,0 +1,458 @@
+{
+  "revision": "loosely 0.1.0 handoff, normal HTML SHA-256 a4802eaf33b224a560daad63992d547c31bc6f87662469a93620b98ea3333679",
+  "runtime": "bun 1.4.5",
+  "cwd": "/Users/dimasaf/Documents/loosely",
+  "limits": [
+    "Commands used Nix Node 24.22.3; recorder runtime is not Node.",
+    "Chromium only. Normal preview and synthetic data; 009 and 010 used a disposable test working directory.",
+    "013 and 014 use separate RESULTS paths, text only and callback timing proxies. No search or physical presentation samples."
+  ],
+  "evidence": [
+    {
+      "command": "npm ci",
+      "contract": "Frozen install",
+      "expected": "Install locked dependencies",
+      "classification": "pass",
+      "observed": "\nadded 281 packages in 4s\n"
+    },
+    {
+      "command": "npm ls --all",
+      "contract": "Dependency tree",
+      "expected": "No missing required or invalid peers",
+      "classification": "pass",
+      "observed": "loosely@0.1.0 /Users/dimasaf/Documents/loosely\n├─┬ @eslint/js@10.0.1\n│ └── eslint@10.17.0 deduped\n├── @fontsource-variable/geist@5.3.1\n├─┬ @phosphor-icons/react@2.1.10\n│ ├── react-dom@19.3.1 deduped\n│ └── react@19.3.1 deduped\n├─┬ @playwright/test@1.66.1\n│ └─┬ playwright@1.66.1\n│   └── playwright-core@1.66.1\n├─┬ @tailwindcss/vite@4.3.5\n│ ├─┬ @tailwindcss/node@4.3.5\n│ │ ├─┬ @jridgewell/remapping@2.3.5\n│ │ │ ├─┬ @jridgewell/gen-mapping@0.3.13\n│ │ │ │ ├── @jridgewell/sourcemap-codec@1.6.0 deduped\n│ │ │ │ └── @jridgewell/trace-mapping@0.3.31 deduped\n│ │ │ └── @jridgewell/trace-mapping@0.3.31 deduped\n│ │ ├─┬ enhanced-resolve@5.27.3\n│ │ │ ├── graceful-fs@4.2.12\n│ │ │ └── tapable@2.3.6\n│ │ ├── jiti@2.7.0 deduped\n│ │ ├── lightningcss@1.33.0 deduped\n│ │ ├── magic-string@1.5.3 deduped\n│ │ ├── source-map-js@1.3.0\n│ │ └── tailwindcss@4.3.5 deduped\n│ ├─┬ @tailwindcss/oxide@4.3.5\n│ │ ├── UNMET OPTIONAL DEPENDENCY @tailwindcss/oxide-android-arm64@4.3.5\n│ │ ├── @tailwindcss/oxide-darwin-arm64@4.3.5\n│ │ ├── UNMET OPTIONAL DEPENDENCY @tailwindcss/oxide-darwin-x64@4.3.5\n│ │ ├── UNMET OPTIONAL DEPENDENCY @tailwindcss/oxide-freebsd-x64@4.3.5\n│ │ ├── UNMET OPTIONAL DEPENDENCY @tailwindcss/oxide-linux-arm-gnueabihf@4.3.5\n│ │ ├── UNMET OPTIONAL DEPENDENCY @tailwindcss/oxide-linux-arm64-gnu@4.3.5\n│ │ ├── UNMET OPTIONAL DEPENDENCY @tailwindcss/oxide-linux-arm64-musl@4.3.5\n│ │ ├── UNMET OPTIONAL DEPENDENCY @tailwindcss/oxide-linux-x64-gnu@4.3.5\n│ │ ├── UNMET OPTIONAL DEPENDENCY @tailwindcss/oxide-linux-x64-musl@4.3.5\n│ │ ├─┬ @tailwindcss/oxide-wasm32-wasi@4.3.5\n│ │ │ ├─┬ @emnapi/core@1.11.3\n│ │ │ │ ├── @emnapi/wasi-threads@1.2.3 deduped\n│ │ │ │ └── tslib@2.8.1 deduped\n│ │ │ ├─┬ @emnapi/runtime@1.11.3\n│ │ │ │ └── tslib@2.8.1 deduped\n│ │ │ ├─┬ @emnapi/wasi-threads@1.2.3\n│ │ │ │ └── tslib@2.8.1 deduped\n│ │ │ ├─┬ @napi-rs/wasm-runtime@1.2.2\n│ │ │ │ ├── @emnapi/core@1.11.3 deduped\n│ │ │ │ ├── @emnapi/runtime@1.11.3 deduped\n│ │ │ │ └── @tybys/wasm-util@0.10.3 deduped\n│ │ │ ├─┬ @tybys/wasm-util@0.10.3\n│ │ │ │ └── tslib@2.8.1 deduped\n│ │ │ └── tslib@2.8.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @tailwindcss/oxide-win32-arm64-msvc@4.3.5\n│ │ └── UNMET OPTIONAL DEPENDENCY @tailwindcss/oxide-win32-x64-msvc@4.3.5\n│ ├── tailwindcss@4.3.5 deduped\n│ └── vite@8.4.5 deduped\n├─┬ @testing-library/react@16.3.3\n│ ├── @babel/runtime@7.29.20\n│ ├─┬ @testing-library/dom@10.4.2\n│ │ ├─┬ @babel/code-frame@7.29.20\n│ │ │ ├── @babel/helper-validator-identifier@7.29.20\n│ │ │ ├── js-tokens@4.0.0\n│ │ │ └── picocolors@1.1.1 deduped\n│ │ ├── @babel/runtime@7.29.20 deduped\n│ │ ├── @types/aria-query@5.0.4\n│ │ ├─┬ aria-query@5.3.0\n│ │ │ └── dequal@2.0.3\n│ │ ├── dom-accessibility-api@0.5.16\n│ │ ├── lz-string@1.5.0\n│ │ ├── picocolors@1.1.1\n│ │ └─┬ pretty-format@27.5.1\n│ │   ├── ansi-regex@5.0.1\n│ │   ├── ansi-styles@5.2.0\n│ │   └── react-is@17.0.2\n│ ├── @types/react-dom@19.3.0 deduped\n│ ├── @types/react@19.3.4 deduped\n│ ├── react-dom@19.3.1 deduped\n│ └── react@19.3.1 deduped\n├─┬ @tiptap/core@3.35.3\n│ └─┬ @tiptap/pm@3.35.3\n│   ├─┬ prosemirror-changeset@2.5.0\n│   │ └── prosemirror-transform@1.13.1 deduped\n│   ├─┬ prosemirror-commands@1.7.3\n│   │ ├── prosemirror-model@1.26.0 deduped\n│   │ ├── prosemirror-state@1.4.4 deduped\n│   │ └── prosemirror-transform@1.13.1 deduped\n│   ├─┬ prosemirror-dropcursor@1.8.4\n│   │ ├── prosemirror-state@1.4.4 deduped\n│   │ ├── prosemirror-transform@1.13.1 deduped\n│   │ └── prosemirror-view@1.45.0 deduped\n│   ├─┬ prosemirror-gapcursor@1.4.1\n│   │ ├── prosemirror-keymap@1.2.3 deduped\n│   │ ├── prosemirror-model@1.26.0 deduped\n│   │ ├── prosemirror-state@1.4.4 deduped\n│   │ └── prosemirror-view@1.45.0 deduped\n│   ├─┬ prosemirror-history@1.5.3\n│   │ ├── prosemirror-state@1.4.4 deduped\n│   │ ├── prosemirror-transform@1.13.1 deduped\n│   │ ├── prosemirror-view@1.45.0 deduped\n│   │ └── rope-sequence@1.3.4\n│   ├─┬ prosemirror-inputrules@1.7.0\n│   │ ├── prosemirror-state@1.4.4 deduped\n│   │ └── prosemirror-transform@1.13.1 deduped\n│   ├─┬ prosemirror-keymap@1.2.3\n│   │ ├── prosemirror-state@1.4.4 deduped\n│   │ └── w3c-keyname@2.2.8\n│   ├─┬ prosemirror-model@1.26.0\n│   │ └── orderedmap@2.1.1\n│   ├─┬ prosemirror-schema-list@1.6.1\n│   │ ├── prosemirror-model@1.26.0 deduped\n│   │ ├── prosemirror-state@1.4.4 deduped\n│   │ └── prosemirror-transform@1.13.1 deduped\n│   ├─┬ prosemirror-state@1.4.4\n│   │ ├── prosemirror-model@1.26.0 deduped\n│   │ ├── prosemirror-transform@1.13.1 deduped\n│   │ └── prosemirror-view@1.45.0 deduped\n│   ├─┬ prosemirror-tables@1.8.5\n│   │ ├── prosemirror-keymap@1.2.3 deduped\n│   │ ├── prosemirror-model@1.26.0 deduped\n│   │ ├── prosemirror-state@1.4.4 deduped\n│   │ ├── prosemirror-transform@1.13.1 deduped\n│   │ └── prosemirror-view@1.45.0 deduped\n│   ├─┬ prosemirror-transform@1.13.1\n│   │ └── prosemirror-model@1.26.0 deduped\n│   └─┬ prosemirror-view@1.45.0\n│     ├── prosemirror-model@1.26.0 deduped\n│     ├── prosemirror-state@1.4.4 deduped\n│     └── prosemirror-transform@1.13.1 deduped\n├─┬ @tiptap/extension-image@3.35.3\n│ └── @tiptap/core@3.35.3 deduped\n├─┬ @tiptap/extension-task-item@3.35.3\n│ └─┬ @tiptap/extension-list@3.35.3\n│   ├── @tiptap/core@3.35.3 deduped\n│   └── @tiptap/pm@3.35.3 deduped\n├─┬ @tiptap/extension-task-list@3.35.3\n│ └── @tiptap/extension-list@3.35.3 deduped\n├─┬ @tiptap/react@3.35.3\n│ ├── @tiptap/core@3.35.3 deduped\n│ ├─┬ @tiptap/extension-bubble-menu@3.35.3\n│ │ ├─┬ @floating-ui/dom@1.8.1\n│ │ │ ├─┬ @floating-ui/core@1.8.1\n│ │ │ │ └── @floating-ui/utils@0.2.13 deduped\n│ │ │ └── @floating-ui/utils@0.2.13\n│ │ ├── @tiptap/core@3.35.3 deduped\n│ │ └── @tiptap/pm@3.35.3 deduped\n│ ├─┬ @tiptap/extension-floating-menu@3.35.3\n│ │ ├── @floating-ui/dom@1.8.1 deduped\n│ │ ├── @tiptap/core@3.35.3 deduped\n│ │ └── @tiptap/pm@3.35.3 deduped\n│ ├── @tiptap/pm@3.35.3 deduped\n│ ├── @types/react-dom@19.3.0 deduped\n│ ├── @types/react@19.3.4 deduped\n│ ├── @types/use-sync-external-store@0.0.6\n│ ├── fast-equals@5.4.8\n│ ├── react-dom@19.3.1 deduped\n│ ├── react@19.3.1 deduped\n│ └─┬ use-sync-external-store@1.7.0\n│   └── react@19.3.1 deduped\n├─┬ @tiptap/starter-kit@3.35.3\n│ ├── @tiptap/core@3.35.3 deduped\n│ ├─┬ @tiptap/extension-blockquote@3.35.3\n│ │ ├── @tiptap/core@3.35.3 deduped\n│ │ └── @tiptap/pm@3.35.3 deduped\n│ ├─┬ @tiptap/extension-bold@3.35.3\n│ │ └── @tiptap/core@3.35.3 deduped\n│ ├─┬ @tiptap/extension-bullet-list@3.35.3\n│ │ └── @tiptap/extension-list@3.35.3 deduped\n│ ├─┬ @tiptap/extension-code-block@3.35.3\n│ │ ├── @tiptap/core@3.35.3 deduped\n│ │ └── @tiptap/pm@3.35.3 deduped\n│ ├─┬ @tiptap/extension-code@3.35.3\n│ │ └── @tiptap/core@3.35.3 deduped\n│ ├─┬ @tiptap/extension-document@3.35.3\n│ │ └── @tiptap/core@3.35.3 deduped\n│ ├─┬ @tiptap/extension-dropcursor@3.35.3\n│ │ └── @tiptap/extensions@3.35.3 deduped\n│ ├─┬ @tiptap/extension-gapcursor@3.35.3\n│ │ └── @tiptap/extensions@3.35.3 deduped\n│ ├─┬ @tiptap/extension-hard-break@3.35.3\n│ │ └── @tiptap/core@3.35.3 deduped\n│ ├─┬ @tiptap/extension-heading@3.35.3\n│ │ └── @tiptap/core@3.35.3 deduped\n│ ├─┬ @tiptap/extension-horizontal-rule@3.35.3\n│ │ ├── @tiptap/core@3.35.3 deduped\n│ │ └── @tiptap/pm@3.35.3 deduped\n│ ├─┬ @tiptap/extension-italic@3.35.3\n│ │ └── @tiptap/core@3.35.3 deduped\n│ ├─┬ @tiptap/extension-link@3.35.3\n│ │ ├── @tiptap/core@3.35.3 deduped\n│ │ ├── @tiptap/pm@3.35.3 deduped\n│ │ └── linkifyjs@4.4.0\n│ ├─┬ @tiptap/extension-list-item@3.35.3\n│ │ └── @tiptap/extension-list@3.35.3 deduped\n│ ├─┬ @tiptap/extension-list-keymap@3.35.3\n│ │ └── @tiptap/extension-list@3.35.3 deduped\n│ ├── @tiptap/extension-list@3.35.3 deduped\n│ ├─┬ @tiptap/extension-ordered-list@3.35.3\n│ │ └── @tiptap/extension-list@3.35.3 deduped\n│ ├─┬ @tiptap/extension-paragraph@3.35.3\n│ │ └── @tiptap/core@3.35.3 deduped\n│ ├─┬ @tiptap/extension-strike@3.35.3\n│ │ └── @tiptap/core@3.35.3 deduped\n│ ├─┬ @tiptap/extension-text@3.35.3\n│ │ └── @tiptap/core@3.35.3 deduped\n│ ├─┬ @tiptap/extension-underline@3.35.3\n│ │ └── @tiptap/core@3.35.3 deduped\n│ ├─┬ @tiptap/extensions@3.35.3\n│ │ ├── @tiptap/core@3.35.3 deduped\n│ │ └── @tiptap/pm@3.35.3 deduped\n│ └── @tiptap/pm@3.35.3 deduped\n├─┬ @types/node@26.6.12\n│ └── undici-types@8.9.0\n├── @types/rbush@4.0.0\n├─┬ @types/react-dom@19.3.0\n│ └── @types/react@19.3.4 deduped\n├─┬ @types/react@19.3.4\n│ └── csstype@3.2.4\n├─┬ @vitejs/plugin-react@6.4.0\n│ ├── UNMET OPTIONAL DEPENDENCY @rolldown/plugin-babel@^0.1.7 || ^0.2.0 || ^0.3.0\n│ ├── @rolldown/pluginutils@1.1.2\n│ ├── UNMET OPTIONAL DEPENDENCY babel-plugin-react-compiler@^1.0.0\n│ ├── UNMET OPTIONAL DEPENDENCY oxc-transform-react@>=0.152.0 <0.165.0\n│ └── vite@8.4.5 deduped\n├─┬ @xyflow/react@13.1.0\n│ ├── @types/react-dom@19.3.0 deduped\n│ ├── @types/react@19.3.4 deduped\n│ ├─┬ @xyflow/system@1.0.2\n│ │ ├─┬ @types/d3-drag@3.0.7\n│ │ │ └── @types/d3-selection@3.0.14 deduped\n│ │ ├─┬ @types/d3-interpolate@3.0.4\n│ │ │ └── @types/d3-color@3.1.3\n│ │ ├── @types/d3-selection@3.0.14\n│ │ ├─┬ @types/d3-transition@3.0.9\n│ │ │ └── @types/d3-selection@3.0.14 deduped\n│ │ ├─┬ @types/d3-zoom@3.0.9\n│ │ │ ├── @types/d3-interpolate@3.0.4 deduped\n│ │ │ └── @types/d3-selection@3.0.14 deduped\n│ │ ├─┬ d3-drag@3.0.1\n│ │ │ ├── d3-dispatch@3.0.2\n│ │ │ └── d3-selection@3.0.1 deduped\n│ │ ├─┬ d3-interpolate@3.0.2\n│ │ │ └── d3-color@3.1.1\n│ │ ├── d3-selection@3.0.1\n│ │ └─┬ d3-zoom@3.0.1\n│ │   ├── d3-dispatch@3.0.2 deduped\n│ │   ├── d3-drag@3.0.1 deduped\n│ │   ├── d3-interpolate@3.0.2 deduped\n│ │   ├── d3-selection@3.0.1 deduped\n│ │   └─┬ d3-transition@3.0.2\n│ │     ├── d3-color@3.1.1 deduped\n│ │     ├── d3-dispatch@3.0.2 deduped\n│ │     ├── d3-ease@3.0.2\n│ │     ├── d3-interpolate@3.0.2 deduped\n│ │     ├── d3-selection@3.0.1 deduped\n│ │     └── d3-timer@3.0.2\n│ ├── classcat@5.0.5\n│ ├─┬ react-compiler-runtime@1.0.0\n│ │ └── react@19.3.1 deduped\n│ ├── react-dom@19.3.1 deduped\n│ ├── react@19.3.1 deduped\n│ └── zustand@5.1.1 deduped\n├── dexie@4.4.7\n├─┬ eslint@10.17.0\n│ ├─┬ @eslint-community/eslint-utils@4.10.1\n│ │ ├── eslint-visitor-keys@3.4.3\n│ │ └── eslint@10.17.0 deduped\n│ ├── @eslint-community/regexpp@4.12.4\n│ ├─┬ @eslint/config-array@0.23.7\n│ │ ├── @eslint/object-schema@3.0.5\n│ │ ├── debug@4.4.3 deduped\n│ │ └── minimatch@11.0.22 deduped\n│ ├─┬ @eslint/config-helpers@0.7.0\n│ │ └── @eslint/core@1.2.1 deduped\n│ ├─┬ @eslint/core@1.2.1\n│ │ └── @types/json-schema@7.0.15\n│ ├─┬ @eslint/plugin-kit@0.7.3\n│ │ ├── @eslint/core@1.2.1 deduped\n│ │ └─┬ levn@0.4.1\n│ │   ├── prelude-ls@1.2.1 deduped\n│ │   └── type-check@0.4.0 deduped\n│ ├─┬ @humanfs/node@0.16.8\n│ │ ├─┬ @humanfs/core@0.19.2\n│ │ │ └── @humanfs/types@0.15.0 deduped\n│ │ ├── @humanfs/types@0.15.0\n│ │ └── @humanwhocodes/retry@0.4.3 deduped\n│ ├── @humanwhocodes/module-importer@1.0.1\n│ ├── @humanwhocodes/retry@0.4.3\n│ ├── @types/estree@1.0.11\n│ ├─┬ ajv@6.15.0\n│ │ ├── fast-deep-equal@3.1.3 deduped\n│ │ ├── fast-json-stable-stringify@2.1.0\n│ │ ├── json-schema-traverse@0.4.1\n│ │ └─┬ uri-js@4.4.1\n│ │   └── punycode@2.3.1\n│ ├─┬ cross-spawn@7.1.2\n│ │ ├── path-key@3.1.1\n│ │ ├─┬ shebang-command@2.0.0\n│ │ │ └── shebang-regex@3.0.0\n│ │ └─┬ which@2.0.2\n│ │   └── isexe@2.0.0\n│ ├─┬ debug@4.4.3\n│ │ └── ms@2.1.3\n│ ├── escape-string-regexp@4.0.0\n│ ├─┬ eslint-scope@9.1.3\n│ │ ├── @types/estree@1.0.11 deduped\n│ │ └── estraverse@5.3.0\n│ ├── eslint-visitor-keys@5.0.1\n│ ├─┬ espree@11.2.0\n│ │ ├─┬ acorn-jsx@5.3.2\n│ │ │ └── acorn@8.19.2 deduped\n│ │ ├── acorn@8.19.2\n│ │ └── eslint-visitor-keys@5.0.1 deduped\n│ ├─┬ esquery@1.7.0\n│ │ └── estraverse@5.3.0 deduped\n│ ├── esutils@2.0.3\n│ ├── fast-deep-equal@3.1.3\n│ ├─┬ file-entry-cache@11.1.7\n│ │ └─┬ flat-cache@6.1.25\n│ │   ├─┬ cacheable@2.6.0\n│ │   │ ├─┬ @cacheable/memory@2.2.2\n│ │   │ │ ├── @cacheable/utils@2.5.2 deduped\n│ │   │ │ ├─┬ @keyv/bigmap@1.3.1\n│ │   │ │ │ ├─┬ hashery@1.5.1\n│ │   │ │ │ │ └── hookified@1.15.1 deduped\n│ │   │ │ │ ├── hookified@1.15.1\n│ │   │ │ │ └── keyv@5.6.0 deduped\n│ │   │ │ ├── hookified@3.3.1 deduped\n│ │   │ │ └── keyv@5.6.0 deduped\n│ │   │ ├─┬ @cacheable/utils@2.5.2\n│ │   │ │ ├─┬ hashery@3.0.6\n│ │   │ │ │ └── hookified@3.3.1 deduped\n│ │   │ │ └── keyv@5.6.0 deduped\n│ │   │ ├── hookified@3.3.1 deduped\n│ │   │ ├─┬ keyv@5.6.0\n│ │   │ │ └── @keyv/serialize@1.1.1\n│ │   │ └─┬ qified@0.13.4\n│ │   │   └── hookified@3.3.1 deduped\n│ │   ├── flatted@3.6.1\n│ │   └── hookified@3.3.1\n│ ├─┬ find-up@5.0.0\n│ │ ├─┬ locate-path@6.0.0\n│ │ │ └─┬ p-locate@5.0.0\n│ │ │   └─┬ p-limit@3.1.0\n│ │ │     └── yocto-queue@0.1.0\n│ │ └── path-exists@4.0.0\n│ ├─┬ glob-parent@6.0.2\n│ │ └── is-glob@4.0.3 deduped\n│ ├── ignore@5.3.2\n│ ├── imurmurhash@0.1.4\n│ ├─┬ is-glob@4.0.3\n│ │ └── is-extglob@2.1.1\n│ ├── jiti@2.7.0\n│ ├── json-stable-stringify-without-jsonify@1.0.1\n│ ├─┬ minimatch@11.0.22\n│ │ ├── @isaacs/nonrecursive-glob-match@1.1.10\n│ │ └─┬ brace-expansion@5.1.6\n│ │   └── balanced-match@4.0.4\n│ ├── natural-compare@1.4.0\n│ └─┬ optionator@0.9.4\n│   ├── deep-is@0.1.4\n│   ├── fast-levenshtein@2.0.6\n│   ├── levn@0.4.1 deduped\n│   ├── prelude-ls@1.2.1\n│   ├─┬ type-check@0.4.0\n│   │ └── prelude-ls@1.2.1 deduped\n│   └── word-wrap@1.2.5\n├── fake-indexeddb@6.2.9\n├─┬ jsdom@31.3.0\n│ ├─┬ @exodus/bytes@1.16.0\n│ │ └── UNMET OPTIONAL DEPENDENCY @noble/hashes@^1.8.0 || ^2.0.0\n│ ├── UNMET OPTIONAL DEPENDENCY @napi-rs/canvas@^1.0.13\n│ ├── bcp-47-match@3.0.0\n│ ├─┬ bcp-47@3.0.1\n│ │ ├── is-alphabetical@2.0.1\n│ │ ├─┬ is-alphanumerical@2.0.1\n│ │ │ ├── is-alphabetical@2.0.1 deduped\n│ │ │ └── is-decimal@2.0.1 deduped\n│ │ └── is-decimal@2.0.1\n│ ├── character-entities@2.0.2\n│ ├─┬ data-urls@8.0.0\n│ │ ├── whatwg-mimetype@5.0.0 deduped\n│ │ └── whatwg-url@17.3.2 deduped\n│ ├── decimal.js@10.6.0\n│ ├─┬ html-encoding-sniffer@7.0.0\n│ │ └── @exodus/bytes@1.16.0 deduped\n│ ├── is-potential-custom-element-name@1.0.1\n│ ├── lru-cache@11.6.6\n│ ├─┬ parse5-parser-stream@8.1.1\n│ │ └── parse5@8.1.1 deduped\n│ ├─┬ parse5@8.1.1\n│ │ └── entities@9.0.0\n│ ├─┬ saxes@6.0.0\n│ │ └── xmlchars@2.2.0\n│ ├─┬ tough-cookie@6.1.1\n│ │ └─┬ tldts@7.6.10\n│ │   └── tldts-core@7.6.10\n│ ├── undici@8.14.1\n│ ├─┬ w3c-xmlserializer@6.0.0\n│ │ └── xml-name-validator@5.0.0 deduped\n│ ├── webidl-conversions@8.0.1\n│ ├── whatwg-mimetype@5.0.0\n│ ├─┬ whatwg-url@17.3.2\n│ │ ├── @exodus/bytes@1.16.0 deduped\n│ │ ├─┬ tr46@7.0.0\n│ │ │ └── punycode@2.3.1 deduped\n│ │ └── webidl-conversions@8.0.1 deduped\n│ └── xml-name-validator@5.0.0\n├─┬ motion@15.0.3\n│ ├─┬ framer-motion@15.0.3\n│ │ ├─┬ motion-dom@15.0.3\n│ │ │ └── motion-utils@15.0.0 deduped\n│ │ ├── motion-utils@15.0.0\n│ │ ├── react-dom@19.3.1 deduped\n│ │ ├── react@19.3.1 deduped\n│ │ └── UNMET OPTIONAL DEPENDENCY remix@^3.1.0\n│ ├── react-dom@19.3.1 deduped\n│ ├── react@19.3.1 deduped\n│ └── UNMET OPTIONAL DEPENDENCY remix@^3.1.0\n├── prettier@3.10.3\n├─┬ rbush@4.0.1\n│ └── quickselect@3.0.0\n├─┬ react-dom@19.3.1\n│ ├── react@19.3.1 deduped\n│ └── scheduler@0.28.0\n├── react@19.3.1\n├── tailwindcss@4.3.5\n├─┬ typescript-eslint@8.77.0\n│ ├─┬ @typescript-eslint/eslint-plugin@8.77.0\n│ │ ├── @eslint-community/regexpp@4.12.4 deduped\n│ │ ├── @typescript-eslint/parser@8.77.0 deduped\n│ │ ├─┬ @typescript-eslint/scope-manager@8.77.0\n│ │ │ ├── @typescript-eslint/types@8.77.0 deduped\n│ │ │ └── @typescript-eslint/visitor-keys@8.77.0 deduped\n│ │ ├─┬ @typescript-eslint/type-utils@8.77.0\n│ │ │ ├── @typescript-eslint/types@8.77.0 deduped\n│ │ │ ├── @typescript-eslint/typescript-estree@8.77.0 deduped\n│ │ │ ├── @typescript-eslint/utils@8.77.0 deduped\n│ │ │ ├── debug@4.4.3 deduped\n│ │ │ ├── eslint@10.17.0 deduped\n│ │ │ ├── ts-api-utils@2.5.0 deduped\n│ │ │ └── typescript@6.0.3 deduped\n│ │ ├── @typescript-eslint/utils@8.77.0 deduped\n│ │ ├─┬ @typescript-eslint/visitor-keys@8.77.0\n│ │ │ ├── @typescript-eslint/types@8.77.0 deduped\n│ │ │ └── eslint-visitor-keys@5.0.1 deduped\n│ │ ├── eslint@10.17.0 deduped\n│ │ ├── ignore@7.0.18\n│ │ ├── natural-compare@1.4.0 deduped\n│ │ ├─┬ ts-api-utils@2.5.0\n│ │ │ └── typescript@6.0.3 deduped\n│ │ └── typescript@6.0.3 deduped\n│ ├─┬ @typescript-eslint/parser@8.77.0\n│ │ ├── @typescript-eslint/scope-manager@8.77.0 deduped\n│ │ ├── @typescript-eslint/types@8.77.0\n│ │ ├── @typescript-eslint/typescript-estree@8.77.0 deduped\n│ │ ├── @typescript-eslint/visitor-keys@8.77.0 deduped\n│ │ ├── debug@4.4.3 deduped\n│ │ ├── eslint@10.17.0 deduped\n│ │ └── typescript@6.0.3 deduped\n│ ├─┬ @typescript-eslint/typescript-estree@8.77.0\n│ │ ├─┬ @typescript-eslint/project-service@8.77.0\n│ │ │ ├── @typescript-eslint/tsconfig-utils@8.77.0 deduped\n│ │ │ ├── @typescript-eslint/types@8.77.0 deduped\n│ │ │ ├── debug@4.4.3 deduped\n│ │ │ └── typescript@6.0.3 deduped\n│ │ ├─┬ @typescript-eslint/tsconfig-utils@8.77.0\n│ │ │ └── typescript@6.0.3 deduped\n│ │ ├── @typescript-eslint/types@8.77.0 deduped\n│ │ ├── @typescript-eslint/visitor-keys@8.77.0 deduped\n│ │ ├── UNMET OPTIONAL DEPENDENCY @typescript/native@npm:typescript@>=7.1.0-dev.20261009.1 || >=7.1.0-beta <7.1.0-dev\n│ │ ├── debug@4.4.3 deduped\n│ │ ├── minimatch@11.0.22 deduped\n│ │ ├── semver@7.8.6\n│ │ ├── tinyglobby@0.2.17 deduped\n│ │ ├── ts-api-utils@2.5.0 deduped\n│ │ ├── UNMET OPTIONAL DEPENDENCY tsrs@>=7.1.0-beta.tsrs2\n│ │ └── typescript@6.0.3 deduped\n│ ├─┬ @typescript-eslint/utils@8.77.0\n│ │ ├── @eslint-community/eslint-utils@4.10.1 deduped\n│ │ ├── @typescript-eslint/scope-manager@8.77.0 deduped\n│ │ ├── @typescript-eslint/types@8.77.0 deduped\n│ │ ├── @typescript-eslint/typescript-estree@8.77.0 deduped\n│ │ ├── eslint@10.17.0 deduped\n│ │ └── typescript@6.0.3 deduped\n│ ├── eslint@10.17.0 deduped\n│ └── typescript@6.0.3 deduped\n├── typescript@6.0.3\n├─┬ vite@8.4.5\n│ ├── @types/node@26.6.12 deduped\n│ ├── UNMET OPTIONAL DEPENDENCY @vitejs/devtools@^0.7.1 || ^0.8.0 || ^0.9.0\n│ ├── UNMET OPTIONAL DEPENDENCY esbuild@^0.27.0 || ^0.28.0\n│ ├── fsevents@2.3.3\n│ ├── jiti@2.7.0 deduped\n│ ├── UNMET OPTIONAL DEPENDENCY less@^4.0.0\n│ ├─┬ lightningcss@1.33.0\n│ │ ├── detect-libc@2.1.2\n│ │ ├── UNMET OPTIONAL DEPENDENCY lightningcss-android-arm64@1.33.0\n│ │ ├── lightningcss-darwin-arm64@1.33.0\n│ │ ├── UNMET OPTIONAL DEPENDENCY lightningcss-darwin-x64@1.33.0\n│ │ ├── UNMET OPTIONAL DEPENDENCY lightningcss-freebsd-x64@1.33.0\n│ │ ├── UNMET OPTIONAL DEPENDENCY lightningcss-linux-arm-gnueabihf@1.33.0\n│ │ ├── UNMET OPTIONAL DEPENDENCY lightningcss-linux-arm64-gnu@1.33.0\n│ │ ├── UNMET OPTIONAL DEPENDENCY lightningcss-linux-arm64-musl@1.33.0\n│ │ ├── UNMET OPTIONAL DEPENDENCY lightningcss-linux-x64-gnu@1.33.0\n│ │ ├── UNMET OPTIONAL DEPENDENCY lightningcss-linux-x64-musl@1.33.0\n│ │ ├── UNMET OPTIONAL DEPENDENCY lightningcss-win32-arm64-msvc@1.33.0\n│ │ └── UNMET OPTIONAL DEPENDENCY lightningcss-win32-x64-msvc@1.33.0\n│ ├── UNMET OPTIONAL DEPENDENCY napi-windows-process-start-time@^0.1.0\n│ ├── picomatch@4.0.7\n│ ├─┬ postcss@8.5.35\n│ │ ├── nanoid@3.3.20\n│ │ ├── picocolors@1.1.1 deduped\n│ │ └── source-map-js@1.3.0 deduped\n│ ├─┬ rolldown@1.5.1\n│ │ ├── @oxc-project/types@0.163.0\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-android-arm-eabi@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-android-arm64@1.5.1\n│ │ ├── @rolldown/binding-darwin-arm64@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-darwin-x64@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-freebsd-x64@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-arm-gnueabihf@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-arm64-gnu@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-arm64-musl@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-ppc64-gnu@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-s390x-gnu@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-x64-gnu@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-x64-musl@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-openharmony-arm64@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-wasm32-wasi@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-win32-arm64-msvc@1.5.1\n│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-win32-x64-msvc@1.5.1\n│ │ └── @rolldown/pluginutils@1.1.2 deduped\n│ ├── UNMET OPTIONAL DEPENDENCY sass-embedded@^1.70.0\n│ ├── UNMET OPTIONAL DEPENDENCY sass@^1.70.0\n│ ├── UNMET OPTIONAL DEPENDENCY stylus@>=0.54.8\n│ ├── UNMET OPTIONAL DEPENDENCY sugarss@^5.0.0\n│ ├── UNMET OPTIONAL DEPENDENCY terser@^5.16.0\n│ ├─┬ tinyglobby@0.2.17\n│ │ ├─┬ fdir@6.5.0\n│ │ │ └── picomatch@4.0.7 deduped\n│ │ └── picomatch@4.0.7 deduped\n│ ├── UNMET OPTIONAL DEPENDENCY tsx@^4.8.1\n│ └── UNMET OPTIONAL DEPENDENCY yaml@^2.4.2\n├─┬ vitest@5.1.2\n│ ├── UNMET OPTIONAL DEPENDENCY @edge-runtime/vm@*\n│ ├── UNMET OPTIONAL DEPENDENCY @opentelemetry/api@^1.9.0\n│ ├─┬ @types/chai@5.2.3\n│ │ ├── @types/deep-eql@4.0.2\n│ │ └── assertion-error@2.0.1\n│ ├── @types/node@26.6.12 deduped\n│ ├── UNMET OPTIONAL DEPENDENCY @vitest/browser-playwright@5.1.2\n│ ├── UNMET OPTIONAL DEPENDENCY @vitest/browser-preview@5.1.2\n│ ├── UNMET OPTIONAL DEPENDENCY @vitest/browser-webdriverio@^5.0.0-beta.5 || >=5.0.0\n│ ├── UNMET OPTIONAL DEPENDENCY @vitest/coverage-istanbul@5.1.2\n│ ├── UNMET OPTIONAL DEPENDENCY @vitest/coverage-v8@5.1.2\n│ ├─┬ @vitest/mocker@5.1.2\n│ │ ├─┬ @jridgewell/trace-mapping@0.3.31\n│ │ │ ├── @jridgewell/resolve-uri@3.1.3\n│ │ │ └── @jridgewell/sourcemap-codec@1.6.0 deduped\n│ │ ├── @vitest/spy@5.1.2\n│ │ ├─┬ estree-walker@3.0.3\n│ │ │ └── @types/estree@1.0.11 deduped\n│ │ ├── magic-string@1.5.3 deduped\n│ │ ├── UNMET OPTIONAL DEPENDENCY msw@^2.4.9 || ^3.0.0\n│ │ └── vite@8.4.5 deduped\n│ ├── UNMET OPTIONAL DEPENDENCY @vitest/ui@5.1.2\n│ ├── chai@6.3.0\n│ ├── es-module-lexer@2.3.2\n│ ├── expect-type@1.4.0\n│ ├── UNMET OPTIONAL DEPENDENCY happy-dom@*\n│ ├── jsdom@31.3.0 deduped\n│ ├─┬ magic-string@1.5.3\n│ │ └── @jridgewell/sourcemap-codec@1.6.0\n│ ├── obug@3.0.0\n│ ├── picomatch@4.0.7 deduped\n│ ├── std-env@4.3.0\n│ ├── tinybench@6.2.6\n│ ├── tinyexec@1.6.0\n│ ├── tinyglobby@0.2.17 deduped\n│ ├── vite@8.4.5 deduped\n│ └── why-is-node-running@3.2.1\n└─┬ zustand@5.1.1\n  ├── @types/react@19.3.4 deduped\n  ├── UNMET OPTIONAL DEPENDENCY immer@>=9.0.6\n  ├── react@19.3.1 deduped\n  └── use-sync-external-store@1.7.0 deduped\n\n"
+    },
+    {
+      "command": "npm audit",
+      "contract": "All packages",
+      "expected": "No reported advisories",
+      "classification": "pass",
+      "observed": "found 0 vulnerabilities\n"
+    },
+    {
+      "command": "npm audit --omit=dev",
+      "contract": "Runtime packages",
+      "expected": "No reported advisories",
+      "classification": "pass",
+      "observed": "found 0 vulnerabilities\n"
+    },
+    {
+      "command": "npm run typecheck",
+      "contract": "Strict TS",
+      "expected": "Exit 0",
+      "classification": "pass",
+      "observed": "\n> loosely@0.1.0 typecheck\n> tsc --noEmit\n\n"
+    },
+    {
+      "command": "npm run lint",
+      "contract": "ESLint and boundaries",
+      "expected": "Exit 0",
+      "classification": "pass",
+      "observed": "\n> loosely@0.1.0 lint\n> eslint src e2e && node scripts/boundaries.mjs\n\n"
+    },
+    {
+      "command": "npm test",
+      "contract": "Vitest baseline",
+      "expected": "14 passed",
+      "classification": "pass",
+      "observed": "\n> loosely@0.1.0 test\n> vitest run src\n\n\n RUN  v5.1.2 /Users/dimasaf/Documents/loosely\n\n\n Test Files  2 passed (2)\n      Tests  14 passed (14)\n   Start at  13:05:09\n   Duration  1.98s (import 69%, environment 20%, transform 5%, tests 5%)\n\n"
+    },
+    {
+      "command": "npm run build",
+      "contract": "Production assets",
+      "expected": "Exit 0",
+      "classification": "pass",
+      "observed": "\n> loosely@0.1.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.5 building client environment for production...\ntransforming...\n✓ 5107 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/assets/image-C_nYvnc7.js                                0.60 kB\ndist/index.html                                              0.87 kB │ gzip:   0.39 kB\ndist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB\ndist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB\ndist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB\ndist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB\ndist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB\ndist/assets/flow-DIBhbuCG.css                               11.74 kB │ gzip:   2.20 kB\ndist/assets/index-CnQ_YfIP.css                              19.92 kB │ gzip:   5.76 kB\ndist/assets/rolldown-runtime-BLXQ4ufn.js                     0.77 kB │ gzip:   0.44 kB\ndist/assets/motion-BQklhveM.js                             149.73 kB │ gzip:  52.09 kB\ndist/assets/flow-BeB1za0G.js                               246.79 kB │ gzip:  84.71 kB\ndist/assets/index-CNbNYTWE.js                              428.48 kB │ gzip: 130.35 kB\ndist/assets/editing-CYbtoAWG.js                            440.17 kB │ gzip: 138.97 kB\n\n✓ built in 324ms\n"
+    },
+    {
+      "command": "npm run e2e",
+      "contract": "Chromium baseline",
+      "expected": "16 passed",
+      "classification": "fail",
+      "observed": "\n> loosely@0.1.0 e2e\n> playwright test\n\n\nRunning 16 tests using 1 worker\n\n  ✓   1 e2e/screens.spec.ts:8:3 › visual fixtures 1882 (3.2s)\n  ✓   2 e2e/screens.spec.ts:8:3 › visual fixtures 1440 (2.9s)\n  ✓   3 e2e/screens.spec.ts:8:3 › visual fixtures 1024 (2.8s)\n  ✘   4 e2e/workspace.spec.ts:26:1 › write, format, drag, resize, undo, redo, pan, zoom and reload (3.9s)\n  ✓   5 e2e/workspace.spec.ts:60:1 › editing session is one canvas undo. Rapid typing and zoom preserve focus (755ms)\n  ✓   6 e2e/workspace.spec.ts:79:1 › text label, multiselection, group, focus and search (474ms)\n  ✓   7 e2e/workspace.spec.ts:99:1 › direct capture, draft restoration, placement and reload (598ms)\n  ✓   8 e2e/workspace.spec.ts:114:1 › branch creation and deletion are atomic (490ms)\n  ✓   9 e2e/workspace.spec.ts:127:1 › offscreen culling keeps data and one editor (491ms)\n  ✘  10 e2e/workspace.spec.ts:137:1 › checklist, bullet, italic, inline code, strike and link round trip (3.9s)\n  ✓  11 e2e/workspace.spec.ts:171:1 › IME composition and a pointer pan retain the editor and caret (434ms)\n  ✓  12 e2e/workspace.spec.ts:187:1 › file selection stores original bytes and a standalone preview (511ms)\n  ✓  13 e2e/workspace.spec.ts:201:1 › quota failure keeps a draft and supports retry (372ms)\n  ✓  14 e2e/workspace.spec.ts:220:1 › two tabs keep both edits as independent notes (715ms)\n  ✓  15 e2e/workspace.spec.ts:242:1 › Shift marquee selects the enclosed cards and undo restores both (459ms)\n  ✓  16 e2e/workspace.spec.ts:255:1 › clipboard images stay inside notes and pasted scripts are filtered (384ms)\n\n\n  1) e2e/workspace.spec.ts:26:1 › write, format, drag, resize, undo, redo, pan, zoom and reload ────\n\n    Error: expect(locator).toHaveText(expected) failed\n\n    Locator: locator('article[data-card]').locator('strong')\n    Expected: \"What if it felt like an old radio?\"\n    Timeout: 3500ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toHaveText\" locator('article[data-card]').locator('strong') with timeout 3500ms\n      - waiting for locator('article[data-card]').locator('strong')\n\n\n      33 |   await p.keyboard.type('What if it felt like an old radio?')\n      34 |   await p.keyboard.press('Escape')\n    > 35 |   await expect(c.locator('strong')).toHaveText('What if it felt like an old radio?')\n         |                                     ^\n      36 |   await expect(c.locator('h2')).toHaveText('Music player')\n      37 |   await drag(p, 495, 282, 130, 70)\n      38 |   await expect.poll(async () => Math.round((await c.boundingBox())!.x)).toBe(600)\n        at /private/var/folders/6f/6d9zzhvj44n73xcmjy4qv4_m0000gn/T/looselyQA.3vXwdtQVKj/ui/e2e/workspace.spec.ts:35:37\n\n    Error Context: test-results/workspace-write-format-dra-c4f0b-do-redo-pan-zoom-and-reload/error-context.md\n\n    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────\n    test-results/workspace-write-format-dra-c4f0b-do-redo-pan-zoom-and-reload/trace.zip\n    Usage:\n\n        npx playwright show-trace test-results/workspace-write-format-dra-c4f0b-do-redo-pan-zoom-and-reload/trace.zip\n\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n  2) e2e/workspace.spec.ts:137:1 › checklist, bullet, italic, inline code, strike and link round trip \n\n    Error: expect(locator).toHaveText(expected) failed\n\n    Locator: locator('article[data-card]').locator('em')\n    Expected: \"Italic\"\n    Timeout: 3500ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toHaveText\" locator('article[data-card]').locator('em') with timeout 3500ms\n      - waiting for locator('article[data-card]').locator('em')\n\n\n      162 |   await p.reload()\n      163 |   const c = p.locator(card)\n    > 164 |   await expect(c.locator('em')).toHaveText('Italic')\n          |                                 ^\n      165 |   await expect(c.locator('code')).toHaveText('Code')\n      166 |   await expect(c.locator('s')).toHaveText('Strike')\n      167 |   await expect(c.locator('a')).toHaveAttribute('href', 'https://example.org')\n        at /private/var/folders/6f/6d9zzhvj44n73xcmjy4qv4_m0000gn/T/looselyQA.3vXwdtQVKj/ui/e2e/workspace.spec.ts:164:33\n\n    Error Context: test-results/workspace-checklist-bullet-55e66--strike-and-link-round-trip/error-context.md\n\n    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────\n    test-results/workspace-checklist-bullet-55e66--strike-and-link-round-trip/trace.zip\n    Usage:\n\n        npx playwright show-trace test-results/workspace-checklist-bullet-55e66--strike-and-link-round-trip/trace.zip\n\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n  2 failed\n    e2e/workspace.spec.ts:26:1 › write, format, drag, resize, undo, redo, pan, zoom and reload ─────\n    e2e/workspace.spec.ts:137:1 › checklist, bullet, italic, inline code, strike and link round trip \n  14 passed (25.1s)\n"
+    },
+    {
+      "command": "npm run e2e -- e2e/workspace.spec.ts:26 e2e/workspace.spec.ts:137",
+      "contract": "Two unmodified formatting cases",
+      "expected": "Both pass",
+      "classification": "fail",
+      "observed": "\n> loosely@0.1.0 e2e\n> playwright test e2e/workspace.spec.ts:26 e2e/workspace.spec.ts:137\n\n\nRunning 2 tests using 1 worker\n\n  ✘  1 e2e/workspace.spec.ts:26:1 › write, format, drag, resize, undo, redo, pan, zoom and reload (4.1s)\n  ✘  2 e2e/workspace.spec.ts:137:1 › checklist, bullet, italic, inline code, strike and link round trip (4.0s)\n\n\n  1) e2e/workspace.spec.ts:26:1 › write, format, drag, resize, undo, redo, pan, zoom and reload ────\n\n    Error: expect(locator).toHaveText(expected) failed\n\n    Locator: locator('article[data-card]').locator('strong')\n    Expected: \"What if it felt like an old radio?\"\n    Timeout: 3500ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toHaveText\" locator('article[data-card]').locator('strong') with timeout 3500ms\n      - waiting for locator('article[data-card]').locator('strong')\n\n\n      33 |   await p.keyboard.type('What if it felt like an old radio?')\n      34 |   await p.keyboard.press('Escape')\n    > 35 |   await expect(c.locator('strong')).toHaveText('What if it felt like an old radio?')\n         |                                     ^\n      36 |   await expect(c.locator('h2')).toHaveText('Music player')\n      37 |   await drag(p, 495, 282, 130, 70)\n      38 |   await expect.poll(async () => Math.round((await c.boundingBox())!.x)).toBe(600)\n        at /private/var/folders/6f/6d9zzhvj44n73xcmjy4qv4_m0000gn/T/looselyQA.3vXwdtQVKj/ui/e2e/workspace.spec.ts:35:37\n\n    Error Context: test-results/workspace-write-format-dra-c4f0b-do-redo-pan-zoom-and-reload/error-context.md\n\n    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────\n    test-results/workspace-write-format-dra-c4f0b-do-redo-pan-zoom-and-reload/trace.zip\n    Usage:\n\n        npx playwright show-trace test-results/workspace-write-format-dra-c4f0b-do-redo-pan-zoom-and-reload/trace.zip\n\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n  2) e2e/workspace.spec.ts:137:1 › checklist, bullet, italic, inline code, strike and link round trip \n\n    Error: expect(locator).toHaveText(expected) failed\n\n    Locator: locator('article[data-card]').locator('em')\n    Expected: \"Italic\"\n    Timeout: 3500ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toHaveText\" locator('article[data-card]').locator('em') with timeout 3500ms\n      - waiting for locator('article[data-card]').locator('em')\n\n\n      162 |   await p.reload()\n      163 |   const c = p.locator(card)\n    > 164 |   await expect(c.locator('em')).toHaveText('Italic')\n          |                                 ^\n      165 |   await expect(c.locator('code')).toHaveText('Code')\n      166 |   await expect(c.locator('s')).toHaveText('Strike')\n      167 |   await expect(c.locator('a')).toHaveAttribute('href', 'https://example.org')\n        at /private/var/folders/6f/6d9zzhvj44n73xcmjy4qv4_m0000gn/T/looselyQA.3vXwdtQVKj/ui/e2e/workspace.spec.ts:164:33\n\n    Error Context: test-results/workspace-checklist-bullet-55e66--strike-and-link-round-trip/error-context.md\n\n    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────\n    test-results/workspace-checklist-bullet-55e66--strike-and-link-round-trip/trace.zip\n    Usage:\n\n        npx playwright show-trace test-results/workspace-checklist-bullet-55e66--strike-and-link-round-trip/trace.zip\n\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n  2 failed\n    e2e/workspace.spec.ts:26:1 › write, format, drag, resize, undo, redo, pan, zoom and reload ─────\n    e2e/workspace.spec.ts:137:1 › checklist, bullet, italic, inline code, strike and link round trip \n"
+    },
+    {
+      "command": "node --input-type=module -e (see receipt 011)",
+      "contract": "Native Mac formatting and layout round trip",
+      "expected": "Marks, coordinates, width and zoom restored",
+      "classification": "pass",
+      "observed": "Control [\n  [ 'H2', 'Music playerWhat if it felt like an old radio?' ],\n  [ 'P', '' ]\n]\nMeta [\n  [ 'H2', 'Music player' ],\n  [ 'P', 'What if it felt like an old radio?' ],\n  [ 'STRONG', 'What if it felt like an old radio?' ]\n]\nbefore/after {\n  x: 648,\n  y: 354.0000305175781,\n  width: 397.2000732421875,\n  height: 110.39999389648438\n} {\n  x: 648,\n  y: 354.0000305175781,\n  width: 397.2000732421875,\n  height: 110.39999389648438\n}\n[\n  [ 'EM', 'Italic' ],\n  [ 'CODE', 'Code' ],\n  [ 'S', 'Strike' ],\n  [ 'A', 'Radio' ],\n  [ 'LI', 'List' ],\n  [ 'LI', 'Check me' ]\n]\nproduction problems []\n"
+    },
+    {
+      "command": "node --input-type=module -e (see receipt 012)",
+      "contract": "Fixture plans",
+      "expected": "Deterministic for eight combinations with valid counts and references",
+      "classification": "pass",
+      "observed": "Small false 100 150 20 13 8\nSmall true 100 150 20 13 8\nMedium false 500 700 50 63 39\nMedium true 500 700 50 63 39\nLarge false 2000 3000 300 250 154\nLarge true 2000 3000 300 250 154\nExtreme false 10000 15000 1000 1250 769\nExtreme true 10000 15000 1000 1250 769\n"
+    },
+    {
+      "command": "RESULTS=docs/validation/results/smoke SIZES=Small LAYOUTS=spread RUNS=1 DURATION=1000 npm run benchmark",
+      "contract": "Text smoke execution",
+      "expected": "One recorded result after warm-up",
+      "classification": "pass",
+      "observed": "\n> loosely@0.1.0 benchmark\n> vite build --mode benchmark && node scripts/benchmark.mjs\n\nvite v8.4.5 building client environment for benchmark...\ntransforming...\n✓ 5107 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/assets/image-C_nYvnc7.js                                0.60 kB\ndist/index.html                                              0.87 kB │ gzip:   0.38 kB\ndist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB\ndist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB\ndist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB\ndist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB\ndist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB\ndist/assets/flow-DIBhbuCG.css                               11.74 kB │ gzip:   2.20 kB\ndist/assets/index-CnQ_YfIP.css                              19.92 kB │ gzip:   5.76 kB\ndist/assets/rolldown-runtime-BLXQ4ufn.js                     0.77 kB │ gzip:   0.44 kB\ndist/assets/motion-BQklhveM.js                             149.73 kB │ gzip:  52.09 kB\ndist/assets/flow-BeB1za0G.js                               246.79 kB │ gzip:  84.71 kB\ndist/assets/index-5u4B8iFo.js                              428.59 kB │ gzip: 130.40 kB\ndist/assets/editing-CYbtoAWG.js                            440.17 kB │ gzip: 138.97 kB\n\n✓ built in 424ms\nSmall spread 0 {\"pan\":{\"fps\":59.999895652355384,\"p50\":16.69999999999999,\"p95\":16.73400000000001,\"slow\":0},\"zoom\":{\"fps\":59.99999999999999,\"p50\":16.699999999999818,\"p95\":16.700000000000273,\"slow\":0},\"drag\":{\"fps\":59.99454595036818,\"p50\":16.699999999999818,\"p95\":16.700000000000273,\"slow\":0},\"type\":{\"p50\":32.099999997764826,\"p95\":32.399999998509884},\"create\":{\"p50\":57.30000000074506,\"p95\":57.30000000074506}} []\nSmall spread 1 {\"pan\":{\"fps\":60.001935546307934,\"p50\":16.69999999999999,\"p95\":16.799999999999955,\"slow\":0},\"zoom\":{\"fps\":60.00324341856317,\"p50\":16.699999999999818,\"p95\":16.800000000000182,\"slow\":0},\"drag\":{\"fps\":60.00393468424159,\"p50\":16.699999999999818,\"p95\":16.700000000000273,\"slow\":0},\"type\":{\"p50\":31.600000001490116,\"p95\":32.69999999925494},\"create\":{\"p50\":27.399999998509884,\"p95\":41.399999998509884}} []\n"
+    },
+    {
+      "command": "RESULTS=docs/validation/results/full npm run benchmark",
+      "contract": "Default text replay execution",
+      "expected": "20 measured samples after four warm-ups",
+      "classification": "pass",
+      "observed": "\n> loosely@0.1.0 benchmark\n> vite build --mode benchmark && node scripts/benchmark.mjs\n\nvite v8.4.5 building client environment for benchmark...\ntransforming...\n✓ 5107 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/assets/image-C_nYvnc7.js                                0.60 kB\ndist/index.html                                              0.87 kB │ gzip:   0.38 kB\ndist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB\ndist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB\ndist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB\ndist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB\ndist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB\ndist/assets/flow-DIBhbuCG.css                               11.74 kB │ gzip:   2.20 kB\ndist/assets/index-CnQ_YfIP.css                              19.92 kB │ gzip:   5.76 kB\ndist/assets/rolldown-runtime-BLXQ4ufn.js                     0.77 kB │ gzip:   0.44 kB\ndist/assets/motion-BQklhveM.js                             149.73 kB │ gzip:  52.09 kB\ndist/assets/flow-BeB1za0G.js                               246.79 kB │ gzip:  84.71 kB\ndist/assets/index-5u4B8iFo.js                              428.59 kB │ gzip: 130.40 kB\ndist/assets/editing-CYbtoAWG.js                            440.17 kB │ gzip: 138.97 kB\n\n✓ built in 428ms\nSmall spread 0 {\"pan\":{\"fps\":59.99454595036814,\"p50\":16.69999999999999,\"p95\":16.700000000000017,\"slow\":0},\"zoom\":{\"fps\":59.99999999999999,\"p50\":16.699999999999818,\"p95\":16.799999999999955,\"slow\":0},\"drag\":{\"fps\":59.994545950368106,\"p50\":16.699999999999818,\"p95\":16.700000000000273,\"slow\":0},\"type\":{\"p50\":32.100000001490116,\"p95\":32.19999999925494},\"create\":{\"p50\":67.80000000074506,\"p95\":67.80000000074506}} []\nSmall spread 1 {\"pan\":{\"fps\":60.00219641983567,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60.00324341856318,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"drag\":{\"fps\":60.0025795128867,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":31.600000001490116,\"p95\":32.80000000074506},\"create\":{\"p50\":27.400000002235174,\"p95\":34.20000000298023}} []\nSmall spread 2 {\"pan\":{\"fps\":60.00219641983566,\"p50\":16.699999999999818,\"p95\":16.799999999999272,\"slow\":0},\"zoom\":{\"fps\":60.00324341856318,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"drag\":{\"fps\":60.00219641983566,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"type\":{\"p50\":31.699999999254942,\"p95\":32.600000001490116},\"create\":{\"p50\":27.699999999254942,\"p95\":35.19999999925494}} []\nSmall spread 3 {\"pan\":{\"fps\":60.00219641983567,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60.00424808836027,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"drag\":{\"fps\":60.10225157187819,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":31.899999998509884,\"p95\":32.600000001490116},\"create\":{\"p50\":27.600000001490116,\"p95\":40.900000002235174}} []\nSmall spread 4 {\"pan\":{\"fps\":60.00219641983567,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60.00324341856318,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"drag\":{\"fps\":60.003189538314324,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":31.800000000745058,\"p95\":33},\"create\":{\"p50\":27.599999997764826,\"p95\":32.099999997764826}} []\nSmall spread 5 {\"pan\":{\"fps\":60.00238815475244,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60.00648718780411,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"drag\":{\"fps\":60.002795471336434,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":32,\"p95\":32.69999999925494},\"create\":{\"p50\":27.399999998509884,\"p95\":33.399999998509884}} []\nSmall dense 0 {\"pan\":{\"fps\":60.02728512960436,\"p50\":16.69999999999999,\"p95\":16.80000000000001,\"slow\":0},\"zoom\":{\"fps\":60.00393468424159,\"p50\":16.699999999999932,\"p95\":16.700000000000273,\"slow\":0},\"drag\":{\"fps\":59.994545950368106,\"p50\":16.699999999999818,\"p95\":16.700000000000273,\"slow\":0},\"type\":{\"p50\":32.19999999925494,\"p95\":32.5},\"create\":{\"p50\":54.69999999925494,\"p95\":54.69999999925494}} []\nSmall dense 1 {\"pan\":{\"fps\":60.00219641983567,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"drag\":{\"fps\":60.002795471336434,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"type\":{\"p50\":31.900000002235174,\"p95\":33.19999999925494},\"create\":{\"p50\":24.900000002235174,\"p95\":39.80000000074506}} []\nSmall dense 2 {\"pan\":{\"fps\":60.00279547133644,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"drag\":{\"fps\":60.0025795128867,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"type\":{\"p50\":31.900000002235174,\"p95\":32.600000001490116},\"create\":{\"p50\":24.800000000745058,\"p95\":44.5}} []\nSmall dense 3 {\"pan\":{\"fps\":60.002795471336434,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60.00393468424157,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"drag\":{\"fps\":60.003177576912215,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":31.900000002235174,\"p95\":32.80000000074506},\"create\":{\"p50\":24.899999998509884,\"p95\":40}} []\nSmall dense 4 {\"pan\":{\"fps\":60.00259179248409,\"p50\":16.699999999999818,\"p95\":16.799999999999272,\"slow\":0},\"zoom\":{\"fps\":60.00098362268236,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"drag\":{\"fps\":60.00318953831433,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":32.100000001490116,\"p95\":33},\"create\":{\"p50\":25,\"p95\":41.80000000074506}} []\nSmall dense 5 {\"pan\":{\"fps\":59.90275386936847,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0.0016666666666666668},\"zoom\":{\"fps\":60,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"drag\":{\"fps\":60.0025795128867,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"type\":{\"p50\":31.899999998509884,\"p95\":32.600000001490116},\"create\":{\"p50\":24.5,\"p95\":45}} []\nMedium spread 0 {\"pan\":{\"fps\":60.00521784502999,\"p50\":16.69999999999999,\"p95\":16.700000000000045,\"slow\":0},\"zoom\":{\"fps\":59.99999999999999,\"p50\":16.699999999999818,\"p95\":16.700000000000273,\"slow\":0},\"drag\":{\"fps\":60.01058368475897,\"p50\":16.699999999999818,\"p95\":16.700000000000273,\"slow\":0},\"type\":{\"p50\":32.19999999925494,\"p95\":32.30000000074506},\"create\":{\"p50\":54.399999998509884,\"p95\":54.399999998509884}} []\nMedium spread 1 {\"pan\":{\"fps\":60.00318953831433,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60.00324341856318,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"drag\":{\"fps\":60.00279547133644,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":32.099999997764826,\"p95\":33.30000000074506},\"create\":{\"p50\":26.900000002235174,\"p95\":41.399999998509884}} []\nMedium spread 2 {\"pan\":{\"fps\":60.00238813491646,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60.00743454941319,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"drag\":{\"fps\":60.00257951288671,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":31.800000000745058,\"p95\":32.600000001490116},\"create\":{\"p50\":27.100000001490116,\"p95\":40.399999998509884}} []\nMedium spread 3 {\"pan\":{\"fps\":60.00238813491646,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60.00324341856318,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"drag\":{\"fps\":60.003189538314324,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":31.800000000745058,\"p95\":32.600000001490116},\"create\":{\"p50\":27.300000000745058,\"p95\":40.600000001490116}} []\nMedium spread 4 {\"pan\":{\"fps\":60.00199342170836,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60,\"p50\":16.69999999999891,\"p95\":16.80000000000109,\"slow\":0},\"drag\":{\"fps\":60.0025795128867,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":32,\"p95\":32.899999998509884},\"create\":{\"p50\":27.399999998509884,\"p95\":30.399999998509884}} []\nMedium spread 5 {\"pan\":{\"fps\":60.00318953831433,\"p50\":16.699999999999818,\"p95\":16.799999999999272,\"slow\":0},\"zoom\":{\"fps\":60.003243418563116,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"drag\":{\"fps\":60.00219641983567,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":31.699999999254942,\"p95\":32.5},\"create\":{\"p50\":27.5,\"p95\":40.900000002235174}} []\nMedium dense 0 {\"pan\":{\"fps\":60.0096015362458,\"p50\":16.69999999999999,\"p95\":16.700000000000045,\"slow\":0},\"zoom\":{\"fps\":60.003821899484045,\"p50\":16.699999999999818,\"p95\":16.799999999999727,\"slow\":0},\"drag\":{\"fps\":60,\"p50\":16.699999999999818,\"p95\":16.700000000000273,\"slow\":0},\"type\":{\"p50\":32.19999999925494,\"p95\":32.30000000074506},\"create\":{\"p50\":68.39999999850988,\"p95\":68.39999999850988}} []\nMedium dense 1 {\"pan\":{\"fps\":60.00318953831433,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60.0023530334523,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"drag\":{\"fps\":60.00276905340822,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"type\":{\"p50\":32.099999997764826,\"p95\":33.19999999925494},\"create\":{\"p50\":33.80000000074506,\"p95\":50.100000001490116}} []\nMedium dense 2 {\"pan\":{\"fps\":59.90295720932091,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0.0016666666666666668},\"zoom\":{\"fps\":60.003221649484516,\"p50\":16.69999999999891,\"p95\":16.80000000000109,\"slow\":0},\"drag\":{\"fps\":60.00217433621853,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"type\":{\"p50\":32.19999999925494,\"p95\":32.899999998509884},\"create\":{\"p50\":34.099999997764826,\"p95\":48.30000000074506}} []\nMedium dense 3 {\"pan\":{\"fps\":60.00298522314543,\"p50\":16.699999999999818,\"p95\":16.700000000000728,\"slow\":0},\"zoom\":{\"fps\":60.00155848203848,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"drag\":{\"fps\":60.00217396306325,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"type\":{\"p50\":32.100000001490116,\"p95\":33.099999997764826},\"create\":{\"p50\":34.600000001490116,\"p95\":50.400000002235174}} []\nMedium dense 4 {\"pan\":{\"fps\":59.60390315860818,\"p50\":16.699999999999818,\"p95\":16.799999999999272,\"slow\":0.0033444816053511705},\"zoom\":{\"fps\":60.001589446078036,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"drag\":{\"fps\":60.10231500209414,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":32.19999999925494,\"p95\":33.30000000074506},\"create\":{\"p50\":34.400000002235174,\"p95\":59.19999999925494}} []\nMedium dense 5 {\"pan\":{\"fps\":59.2046247383634,\"p50\":16.699999999999818,\"p95\":16.799999999999955,\"slow\":0.005050505050505051},\"zoom\":{\"fps\":60.004444773686956,\"p50\":16.69999999999891,\"p95\":16.799999999999272,\"slow\":0},\"drag\":{\"fps\":60.00274582101736,\"p50\":16.69999999999891,\"p95\":16.700000000000728,\"slow\":0},\"type\":{\"p50\":32.100000001490116,\"p95\":33.19999999925494},\"create\":{\"p50\":34.80000000074506,\"p95\":47.80000000074506}} []\n"
+    },
+    {
+      "command": "npm run build",
+      "contract": "Normal production restoration",
+      "expected": "Exit 0 and normal build output",
+      "classification": "pass",
+      "observed": "\n> loosely@0.1.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.5 building client environment for production...\ntransforming...\n✓ 5107 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/assets/image-C_nYvnc7.js                                0.60 kB\ndist/index.html                                              0.87 kB │ gzip:   0.39 kB\ndist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB\ndist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB\ndist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB\ndist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB\ndist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB\ndist/assets/flow-DIBhbuCG.css                               11.74 kB │ gzip:   2.20 kB\ndist/assets/index-CnQ_YfIP.css                              19.92 kB │ gzip:   5.76 kB\ndist/assets/rolldown-runtime-BLXQ4ufn.js                     0.77 kB │ gzip:   0.44 kB\ndist/assets/motion-BQklhveM.js                             149.73 kB │ gzip:  52.09 kB\ndist/assets/flow-BeB1za0G.js                               246.79 kB │ gzip:  84.71 kB\ndist/assets/index-CNbNYTWE.js                              428.48 kB │ gzip: 130.35 kB\ndist/assets/editing-CYbtoAWG.js                            440.17 kB │ gzip: 138.97 kB\n\n✓ built in 469ms\n"
+    },
+    {
+      "command": "node --input-type=module -e (see receipt 016)",
+      "contract": "Labeled connection on reload and camera after focus on a newly created active group",
+      "expected": "Two-way edge restored; Esc restores pre-focus transform twice",
+      "classification": "product-defect",
+      "observed": "Two existing notes, one labeled two-way connection after reload 1\n{\n  repeat: 1,\n  before: 'translate(0px, 0px) scale(1)',\n  during: 'translate(-265.5px, -97.5px) scale(1.5)',\n  after: 'translate(-265.5px, -97.5px) scale(1.5)',\n  errors: []\n}\nTwo existing notes, one labeled two-way connection after reload 2\n{\n  repeat: 2,\n  before: 'translate(0px, 0px) scale(1)',\n  during: 'translate(-265.5px, -97.5px) scale(1.5)',\n  after: 'translate(-265.5px, -97.5px) scale(1.5)',\n  errors: []\n}\n"
+    }
+  ],
+  "learning": [
+    {
+      "observationCapture": "001",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "ci"
+      ],
+      "hypothesis": "Clean install succeeded; check required and peer dependency resolution.",
+      "nextCapture": "002",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "ls",
+        "--all"
+      ]
+    },
+    {
+      "observationCapture": "002",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "ls",
+        "--all"
+      ],
+      "hypothesis": "Resolved graph; check advisories across build and runtime dependencies.",
+      "nextCapture": "003",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "audit"
+      ]
+    },
+    {
+      "observationCapture": "003",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "audit"
+      ],
+      "hypothesis": "Distinguish deployed dependencies from development tools.",
+      "nextCapture": "004",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "audit",
+        "--omit=dev"
+      ]
+    },
+    {
+      "observationCapture": "004",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "audit",
+        "--omit=dev"
+      ],
+      "hypothesis": "Check included strict TS sources, configs and e2e.",
+      "nextCapture": "005",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "typecheck"
+      ]
+    },
+    {
+      "observationCapture": "005",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "hypothesis": "Check ESLint and adapter boundaries.",
+      "nextCapture": "006",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "lint"
+      ]
+    },
+    {
+      "observationCapture": "006",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "lint"
+      ],
+      "hypothesis": "Check documented 14 Vitest cases.",
+      "nextCapture": "007",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "test"
+      ]
+    },
+    {
+      "observationCapture": "007",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "test"
+      ],
+      "hypothesis": "Check deployable Vite output and bundler warnings.",
+      "nextCapture": "008",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "build"
+      ]
+    },
+    {
+      "observationCapture": "008",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "build"
+      ],
+      "hypothesis": "Check 16 real Chromium cases on clean normal build without replacing reference screenshots.",
+      "nextCapture": "009",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "e2e"
+      ]
+    },
+    {
+      "observationCapture": "009",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "e2e"
+      ],
+      "hypothesis": "Replay only the two failing unchanged tests to test reproducibility on fresh contexts.",
+      "nextCapture": "010",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "e2e",
+        "--",
+        "e2e/workspace.spec.ts:26",
+        "e2e/workspace.spec.ts:137"
+      ]
+    },
+    {
+      "observationCapture": "010",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "e2e",
+        "--",
+        "e2e/workspace.spec.ts:26",
+        "e2e/workspace.spec.ts:137"
+      ],
+      "hypothesis": "Isolate OS-specific Mod mappings from app defects; exercise formatting, drag, resize, camera and persisted content on the same build.",
+      "nextCapture": "011",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "node",
+        "--input-type=module",
+        "-e",
+        "\nimport {chromium,expect} from \"@playwright/test\"; import {preview} from \"vite\";\nconst server=await preview({preview:{host:\"127.0.0.1\",port:4176,strictPort:true}}), browser=await chromium.launch();\ntry {\nconst url=\"http://127.0.0.1:4176/\", problems=[];\nfor (const mode of [\"Control\",\"Meta\",\"marks\"]) {\n const p=await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:\"reduce\"}); p.on(\"pageerror\",e=>problems.push(e.message)); p.on(\"console\",m=>{if([\"error\",\"warning\"].includes(m.type()))problems.push(m.text())});p.on(\"requestfailed\",r=>problems.push(r.failure()));p.on(\"response\",r=>{if(r.status()>=400||!r.url().startsWith(url))problems.push([r.url(),r.status()])});\n const key=k=>p.keyboard.press(k), type=t=>p.keyboard.type(t), c=p.locator(\"article[data-card]\"), drag=async(x,y,dx,dy)=>{await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+dx,y+dy,{steps:10});await p.mouse.up()};\n await p.goto(url);await p.waitForSelector(\".welcome h1\");await p.mouse.dblclick(470,260);await expect(p.locator(\".tiptap\")).toBeFocused();\n if(mode!==\"marks\"){\n await type(\"# Music player\");await key(\"Enter\");await key(mode+\"+b\");await type(\"What if it felt like an old radio?\");await key(\"Escape\");await expect(p.locator(\".tiptap\")).toHaveCount(0);console.log(mode,await c.locator(\"h2,p,strong\").evaluateAll(es=>es.map(e=>[e.tagName,e.textContent])));\n if(mode===\"Control\"){await p.close();continue}\n await expect(c.locator(\"strong\")).toHaveText(\"What if it felt like an old radio?\");await expect(c.locator(\"h2\")).toHaveText(\"Music player\");await drag(495,282,130,70);await expect.poll(async()=>Math.round((await c.boundingBox()).x)).toBe(600);const b=await p.getByLabel(\"Resize width\").boundingBox();await drag(b.x+6,b.y+11,91,0);await expect(c).toHaveCSS(\"width\",\"331px\");await key(\"Meta+z\");await expect(c).toHaveCSS(\"width\",\"240px\");await key(\"Meta+Shift+z\");await expect(c).toHaveCSS(\"width\",\"331px\");await drag(1080,200,60,40);await p.getByLabel(\"Zoom in\").click();await expect(p.getByLabel(\"Reset zoom\")).toHaveText(\"120%\");await expect(p.getByText(\"Saved locally\")).toBeVisible();const pos=await c.boundingBox();await p.reload();await expect(c.locator(\"strong\")).toHaveText(\"What if it felt like an old radio?\");await expect(c.locator(\"h2\")).toHaveText(\"Music player\");await expect(c).toHaveCSS(\"width\",\"331px\");await expect(p.getByLabel(\"Reset zoom\")).toHaveText(\"120%\");const end=await c.boundingBox();console.log(\"before/after\",pos,end);for(const a of [\"x\",\"y\"])expect(Math.round(pos[a])).toBe(Math.round(end[a]));\n }else{\n for(const [k,t] of [[\"Meta+i\",\"Italic\"],[\"Meta+e\",\"Code\"],[\"Meta+Shift+s\",\"Strike\"]]){await key(k);await type(t);await key(k);await type(\" \")};await type(\"Radio\");await key(\"Alt+Shift+ArrowLeft\");p.once(\"dialog\",d=>d.accept(\"https://example.org\"));await key(\"Meta+k\");await key(\"Meta+ArrowRight\");await key(\"Enter\");await type(\"- List\");await key(\"Enter\");await key(\"Enter\");await type(\"[] Check me\");await key(\"Escape\");await expect(p.getByText(\"Saved locally\")).toBeVisible();await p.reload();await c.waitFor();console.log(await c.locator(\"em,code,s,a,li\").evaluateAll(es=>es.map(e=>[e.tagName,e.textContent])));for(const [tag,txt] of [[\"em\",\"Italic\"],[\"code\",\"Code\"],[\"s\",\"Strike\"],[\"a\",\"Radio\"]])await expect(c.locator(tag)).toHaveText(txt);await expect(c.locator(\"a\")).toHaveAttribute(\"href\",\"https://example.org\");await expect(c.locator(\"input[type=checkbox]\")).toHaveCount(1);await expect(c.locator(\"li\").first()).toHaveText(\"List\");\n }await p.close();\n}console.log(\"production problems\",problems);expect(problems).toEqual([])\n}finally{await browser.close();await server.close()}"
+      ]
+    },
+    {
+      "observationCapture": "011",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "node",
+        "--input-type=module",
+        "-e",
+        "\nimport {chromium,expect} from \"@playwright/test\"; import {preview} from \"vite\";\nconst server=await preview({preview:{host:\"127.0.0.1\",port:4176,strictPort:true}}), browser=await chromium.launch();\ntry {\nconst url=\"http://127.0.0.1:4176/\", problems=[];\nfor (const mode of [\"Control\",\"Meta\",\"marks\"]) {\n const p=await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:\"reduce\"}); p.on(\"pageerror\",e=>problems.push(e.message)); p.on(\"console\",m=>{if([\"error\",\"warning\"].includes(m.type()))problems.push(m.text())});p.on(\"requestfailed\",r=>problems.push(r.failure()));p.on(\"response\",r=>{if(r.status()>=400||!r.url().startsWith(url))problems.push([r.url(),r.status()])});\n const key=k=>p.keyboard.press(k), type=t=>p.keyboard.type(t), c=p.locator(\"article[data-card]\"), drag=async(x,y,dx,dy)=>{await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+dx,y+dy,{steps:10});await p.mouse.up()};\n await p.goto(url);await p.waitForSelector(\".welcome h1\");await p.mouse.dblclick(470,260);await expect(p.locator(\".tiptap\")).toBeFocused();\n if(mode!==\"marks\"){\n await type(\"# Music player\");await key(\"Enter\");await key(mode+\"+b\");await type(\"What if it felt like an old radio?\");await key(\"Escape\");await expect(p.locator(\".tiptap\")).toHaveCount(0);console.log(mode,await c.locator(\"h2,p,strong\").evaluateAll(es=>es.map(e=>[e.tagName,e.textContent])));\n if(mode===\"Control\"){await p.close();continue}\n await expect(c.locator(\"strong\")).toHaveText(\"What if it felt like an old radio?\");await expect(c.locator(\"h2\")).toHaveText(\"Music player\");await drag(495,282,130,70);await expect.poll(async()=>Math.round((await c.boundingBox()).x)).toBe(600);const b=await p.getByLabel(\"Resize width\").boundingBox();await drag(b.x+6,b.y+11,91,0);await expect(c).toHaveCSS(\"width\",\"331px\");await key(\"Meta+z\");await expect(c).toHaveCSS(\"width\",\"240px\");await key(\"Meta+Shift+z\");await expect(c).toHaveCSS(\"width\",\"331px\");await drag(1080,200,60,40);await p.getByLabel(\"Zoom in\").click();await expect(p.getByLabel(\"Reset zoom\")).toHaveText(\"120%\");await expect(p.getByText(\"Saved locally\")).toBeVisible();const pos=await c.boundingBox();await p.reload();await expect(c.locator(\"strong\")).toHaveText(\"What if it felt like an old radio?\");await expect(c.locator(\"h2\")).toHaveText(\"Music player\");await expect(c).toHaveCSS(\"width\",\"331px\");await expect(p.getByLabel(\"Reset zoom\")).toHaveText(\"120%\");const end=await c.boundingBox();console.log(\"before/after\",pos,end);for(const a of [\"x\",\"y\"])expect(Math.round(pos[a])).toBe(Math.round(end[a]));\n }else{\n for(const [k,t] of [[\"Meta+i\",\"Italic\"],[\"Meta+e\",\"Code\"],[\"Meta+Shift+s\",\"Strike\"]]){await key(k);await type(t);await key(k);await type(\" \")};await type(\"Radio\");await key(\"Alt+Shift+ArrowLeft\");p.once(\"dialog\",d=>d.accept(\"https://example.org\"));await key(\"Meta+k\");await key(\"Meta+ArrowRight\");await key(\"Enter\");await type(\"- List\");await key(\"Enter\");await key(\"Enter\");await type(\"[] Check me\");await key(\"Escape\");await expect(p.getByText(\"Saved locally\")).toBeVisible();await p.reload();await c.waitFor();console.log(await c.locator(\"em,code,s,a,li\").evaluateAll(es=>es.map(e=>[e.tagName,e.textContent])));for(const [tag,txt] of [[\"em\",\"Italic\"],[\"code\",\"Code\"],[\"s\",\"Strike\"],[\"a\",\"Radio\"]])await expect(c.locator(tag)).toHaveText(txt);await expect(c.locator(\"a\")).toHaveAttribute(\"href\",\"https://example.org\");await expect(c.locator(\"input[type=checkbox]\")).toHaveCount(1);await expect(c.locator(\"li\").first()).toHaveText(\"List\");\n }await p.close();\n}console.log(\"production problems\",problems);expect(problems).toEqual([])\n}finally{await browser.close();await server.close()}"
+      ],
+      "hypothesis": "Verify all seed 42 fixture plans against specification counts in both layouts.",
+      "nextCapture": "012",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "node",
+        "--input-type=module",
+        "-e",
+        "import {fixture} from \"./src/testing/fixtures.ts\";import assert from \"node:assert/strict\";for(const [s,n,e,a] of [[\"Small\",100,150,20],[\"Medium\",500,700,50],[\"Large\",2000,3000,300],[\"Extreme\",10000,15000,1000]])for(const dense of [false,true]){const r=fixture(s,dense),ids=new Set(r.notes.map(x=>x.id));assert.deepEqual(r,fixture(s,dense));assert.deepEqual([r.seed,r.notes.length,ids.size,r.edges.length,r.images.length,r.images.filter(x=>x.embedded).length],[42,n,n,e,a,a/2]);assert(r.edges.every(x=>ids.has(x.source)&&ids.has(x.target)&&x.source!==x.target));assert(r.images.every(x=>ids.has(x.owner)));console.log(s,dense,n,e,a,r.notes.filter(x=>x.check).length,r.notes.filter(x=>x.text.length>100).length)}"
+      ]
+    },
+    {
+      "observationCapture": "012",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "node",
+        "--input-type=module",
+        "-e",
+        "import {fixture} from \"./src/testing/fixtures.ts\";import assert from \"node:assert/strict\";for(const [s,n,e,a] of [[\"Small\",100,150,20],[\"Medium\",500,700,50],[\"Large\",2000,3000,300],[\"Extreme\",10000,15000,1000]])for(const dense of [false,true]){const r=fixture(s,dense),ids=new Set(r.notes.map(x=>x.id));assert.deepEqual(r,fixture(s,dense));assert.deepEqual([r.seed,r.notes.length,ids.size,r.edges.length,r.images.length,r.images.filter(x=>x.embedded).length],[42,n,n,e,a,a/2]);assert(r.edges.every(x=>ids.has(x.source)&&ids.has(x.target)&&x.source!==x.target));assert(r.images.every(x=>ids.has(x.owner)));console.log(s,dense,n,e,a,r.notes.filter(x=>x.check).length,r.notes.filter(x=>x.text.length>100).length)}"
+      ],
+      "hypothesis": "Ensure short production-mode replay records one complete valid sample before running defaults.",
+      "nextCapture": "013",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "benchmark"
+      ]
+    },
+    {
+      "observationCapture": "014",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "benchmark"
+      ],
+      "hypothesis": "Restore normal production mode and verify original asset hashes.",
+      "nextCapture": "015",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "build"
+      ]
+    },
+    {
+      "observationCapture": "015",
+      "observationArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "npm",
+        "run",
+        "build"
+      ],
+      "hypothesis": "Focused screenshots retained zoom after Esc; check active group camera restoration twice and two existing cards with a labeled two-way edge.",
+      "nextCapture": "016",
+      "nextArgv": [
+        "nix",
+        "shell",
+        "nixpkgs#nodejs_24",
+        "-c",
+        "node",
+        "--input-type=module",
+        "-e",
+        "import {chromium,expect} from \"@playwright/test\"; import {preview} from \"vite\"; const server=await preview({preview:{host:\"127.0.0.1\",port:4176,strictPort:true}}),browser=await chromium.launch();\ntry{const outcomes=[];for(const repeat of [1,2]){const p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:\"reduce\"});p.setDefaultTimeout(4000);const errors=[];p.on(\"pageerror\",e=>errors.push(e.message));await p.goto(\"http://127.0.0.1:4176/\");await p.waitForSelector(\".welcome h1\");const key=k=>p.keyboard.press(k);const write=async(x,t)=>{await p.mouse.dblclick(x,320);await expect(p.locator(\".tiptap\")).toBeFocused();await p.keyboard.type(t);await key(\"Escape\");await expect(p.locator(\".tiptap\")).toHaveCount(0)};await write(400,\"Left\");await write(850,\"Right\");await p.getByTitle(\"Connect cards\").click();await p.getByLabel(\"Connect right\").first().hover();await p.mouse.down();await p.mouse.move(880,350,{steps:16});await p.mouse.up();await expect(p.locator(\".react-flow__edge\")).toHaveCount(1);await expect(p.locator(\"[data-card]\")).toHaveCount(2);await key(\"Escape\");const edge=p.locator(\".react-flow__edge-path\");const pt=await edge.evaluate(e=>{const p=e.getPointAtLength(e.getTotalLength()/2).matrixTransform(e.getScreenCTM());return [p.x,p.y]});await p.mouse.click(...pt);await p.getByLabel(\"Connection label\").fill(\"Tie\");await p.getByLabel(\"Direction\",{exact:true}).selectOption(\"both\");await p.getByText(\"Save\",{exact:true}).click();await expect(p.getByText(\"Saved locally\")).toBeVisible();await p.reload();await expect(p.locator(\".react-flow__edge\")).toHaveText(\"Tie\");await expect(edge).toHaveAttribute(\"marker-start\",/url/);await expect(edge).toHaveAttribute(\"marker-end\",/url/);console.log(\"Two existing notes, one labeled two-way connection after reload\",repeat);\nawait key(\"Meta+a\");await key(\"Meta+g\");await p.getByLabel(\"Group name\").fill(\"Radio\");await p.getByText(\"Save\",{exact:true}).click();await p.mouse.click(1250,120);await expect(p.getByText(\"Saved locally\")).toBeVisible();const view=()=>p.locator(\".react-flow__viewport\").evaluate(e=>e.style.transform);const before=await view();const row=p.locator(\"aside\").getByText(\"Radio\",{exact:true});await row.dblclick();await expect(p.getByText(\"Exit focus\")).toBeVisible();await expect(p.getByLabel(\"Reset zoom\")).not.toHaveText(\"100%\");const during=await view();await key(\"Escape\");await expect(p.getByText(\"Exit focus\")).toHaveCount(0);await expect(p.getByText(\"Saved locally\")).toBeVisible();await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))));const after=await view();console.log({repeat,before,during,after,errors});outcomes.push(before===after);if(repeat===1)await p.screenshot({path:\"docs/validation/screenshots/after-focus.png\"});await p.close()}expect(outcomes).toEqual([true,true])}finally{await browser.close();await server.close()}"
+      ]
+    }
+  ],
+  "verdict": {
+    "status": "fail",
+    "open": []
+  }
+}

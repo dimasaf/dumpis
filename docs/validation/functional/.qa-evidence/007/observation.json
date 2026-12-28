@@ -1,0 +1,1 @@
+"\n> loosely@0.1.0 test\n> vitest run src\n\n\n RUN  v5.1.2 /Users/dimasaf/Documents/loosely\n\n\n Test Files  2 passed (2)\n      Tests  14 passed (14)\n   Start at  13:05:09\n   Duration  1.98s (import 69%, environment 20%, transform 5%, tests 5%)\n\n"

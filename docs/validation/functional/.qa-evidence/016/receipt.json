@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "016",
+  "cwd": "/Users/dimasaf/Documents/loosely",
+  "argv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "node",
+    "--input-type=module",
+    "-e",
+    "import {chromium,expect} from \"@playwright/test\"; import {preview} from \"vite\"; const server=await preview({preview:{host:\"127.0.0.1\",port:4176,strictPort:true}}),browser=await chromium.launch();\ntry{const outcomes=[];for(const repeat of [1,2]){const p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:\"reduce\"});p.setDefaultTimeout(4000);const errors=[];p.on(\"pageerror\",e=>errors.push(e.message));await p.goto(\"http://127.0.0.1:4176/\");await p.waitForSelector(\".welcome h1\");const key=k=>p.keyboard.press(k);const write=async(x,t)=>{await p.mouse.dblclick(x,320);await expect(p.locator(\".tiptap\")).toBeFocused();await p.keyboard.type(t);await key(\"Escape\");await expect(p.locator(\".tiptap\")).toHaveCount(0)};await write(400,\"Left\");await write(850,\"Right\");await p.getByTitle(\"Connect cards\").click();await p.getByLabel(\"Connect right\").first().hover();await p.mouse.down();await p.mouse.move(880,350,{steps:16});await p.mouse.up();await expect(p.locator(\".react-flow__edge\")).toHaveCount(1);await expect(p.locator(\"[data-card]\")).toHaveCount(2);await key(\"Escape\");const edge=p.locator(\".react-flow__edge-path\");const pt=await edge.evaluate(e=>{const p=e.getPointAtLength(e.getTotalLength()/2).matrixTransform(e.getScreenCTM());return [p.x,p.y]});await p.mouse.click(...pt);await p.getByLabel(\"Connection label\").fill(\"Tie\");await p.getByLabel(\"Direction\",{exact:true}).selectOption(\"both\");await p.getByText(\"Save\",{exact:true}).click();await expect(p.getByText(\"Saved locally\")).toBeVisible();await p.reload();await expect(p.locator(\".react-flow__edge\")).toHaveText(\"Tie\");await expect(edge).toHaveAttribute(\"marker-start\",/url/);await expect(edge).toHaveAttribute(\"marker-end\",/url/);console.log(\"Two existing notes, one labeled two-way connection after reload\",repeat);\nawait key(\"Meta+a\");await key(\"Meta+g\");await p.getByLabel(\"Group name\").fill(\"Radio\");await p.getByText(\"Save\",{exact:true}).click();await p.mouse.click(1250,120);await expect(p.getByText(\"Saved locally\")).toBeVisible();const view=()=>p.locator(\".react-flow__viewport\").evaluate(e=>e.style.transform);const before=await view();const row=p.locator(\"aside\").getByText(\"Radio\",{exact:true});await row.dblclick();await expect(p.getByText(\"Exit focus\")).toBeVisible();await expect(p.getByLabel(\"Reset zoom\")).not.toHaveText(\"100%\");const during=await view();await key(\"Escape\");await expect(p.getByText(\"Exit focus\")).toHaveCount(0);await expect(p.getByText(\"Saved locally\")).toBeVisible();await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))));const after=await view();console.log({repeat,before,during,after,errors});outcomes.push(before===after);if(repeat===1)await p.screenshot({path:\"docs/validation/screenshots/after-focus.png\"});await p.close()}expect(outcomes).toEqual([true,true])}finally{await browser.close();await server.close()}"
+  ],
+  "deadline": "/Users/dimasaf/Documents/loosely/docs/validation/functional/.qa-evidence/016/deadline.json",
+  "timing": [
+    {
+      "guard": "qa-deadline",
+      "event": "started",
+      "version": 1,
+      "startedAt": "2026-12-23T06:17:19.378Z",
+      "deadlineAt": "2026-12-23T06:18:19.378Z",
+      "budgetMs": 60000,
+      "observedAt": "2026-12-23T06:17:19.380Z",
+      "remainingMs": 59998,
+      "expired": false
+    },
+    {
+      "guard": "qa-deadline",
+      "event": "finished",
+      "observedAt": "2026-12-23T06:17:22.488Z",
+      "deadlineAt": "2026-12-23T06:18:19.378Z",
+      "timedOut": false,
+      "exitCode": 1
+    }
+  ],
+  "startedAt": "2026-12-23T06:17:19.379Z",
+  "completedAt": "2026-12-23T06:17:22.491Z",
+  "exitCode": 1,
+  "signal": null,
+  "status": "complete",
+  "observation": {
+    "sha256": "2cdc2662117cbbeacb84fe4cc2ab7c279843ab287e43b1541ab6e3a3919b2255",
+    "bytes": 505
+  },
+  "publicOutput": true,
+  "stdout": {
+    "sha256": "93caf8176f350ef86bfc73b69aad8c81a983069f6b62c46a5ac91e3eb6b0536f",
+    "bytes": 486
+  },
+  "stderr": {
+    "sha256": "8cd6c5a7e975e3d693f70ad1dd433b341573a9f7339688acae6bbd4975e54919",
+    "bytes": 1044
+  }
+}

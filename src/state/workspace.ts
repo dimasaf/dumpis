@@ -20,7 +20,8 @@ import {
 } from '../domain/model'
 import { add, apply, deletion, invert, remove, replace, type Command } from '../domain/commands'
 import { bounds, fit, origin, screen, world, zoomAt } from '../geometry'
-import { canvasScene, canvasPath, pack, unpack } from '../domain/portals'
+import { vacant } from '../geometry/placement'
+import { canvasScene, canvasPath, pack, projection, unpack } from '../domain/portals'
 import { activate, canvasCounts, spatial } from './views'
 import { resetSearch, updateSearch } from './search'
 import type { SearchHit } from '../domain/search'
@@ -44,6 +45,7 @@ type Panel =
   | 'pack'
   | 'unpack'
   | 'tidy'
+  | { serendipity: Card; held: boolean }
 type State = {
   graph: Graph
   scene: Graph
@@ -233,8 +235,10 @@ export function finish() {
     (card.payload.kind === 'text' || card.payload.kind === 'note') &&
     !title(card.payload).trim() &&
     !assetIds(card.payload).length
-  if (creation && empty) change(invert(creation))
-  else if (creation)
+  if (creation && empty) {
+    change(invert(creation))
+    select([])
+  } else if (creation)
     record(creation.map((part) => (part.after?.id === initial.id ? add(card) : part)))
   else if (card && card !== initial) record([replace(initial, card)])
   set({ editing: undefined })
@@ -442,7 +446,7 @@ export function makeLine(
   return {
     ...base(a.workspaceId),
     table: 'edges',
-    canvasId: a.canvasId,
+    canvasId: projection(get().graph, a, b).canvasId,
     sourceId: a.id,
     targetId: b.id,
     sourceSide,
@@ -456,9 +460,24 @@ export function create(at: Point, payload: Payload = note(), source?: Card, side
   const opposite = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' } as const
   const cmd = [add(card)]
   if (source && side) cmd.push(add(makeLine(source, card, side, opposite[side])))
-  change(cmd)
   set({ tool: 'select', loose: false })
-  if (payload.kind === 'note' || payload.kind === 'text') edit(card.id, cmd)
+  insert(card, cmd)
+}
+export function combine(source: Card, other: Card) {
+  const at = { x: source.x + source.width + 72, y: source.y }
+  const card = makeCard(note(), at, source.groupId)
+  Object.assign(card, vacant(card, spatial, []))
+  const second =
+    other.x > card.x
+      ? makeLine(other, card, 'left', 'right')
+      : other.y > card.y
+        ? makeLine(other, card, 'top', 'bottom')
+        : makeLine(other, card, 'bottom', 'top')
+  insert(card, [add(card), add(makeLine(source, card)), add(second)])
+}
+function insert(card: Card, cmd: Command) {
+  change(cmd)
+  if (card.payload.kind === 'note' || card.payload.kind === 'text') edit(card.id, cmd)
   else {
     record(cmd)
     select([card.id])

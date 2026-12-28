@@ -1,0 +1,25 @@
+{
+  "observationCapture": "015",
+  "observationArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "run",
+    "build"
+  ],
+  "observed": "\n> loosely@0.1.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.5 building client environment for production...\ntransforming...\n✓ 5107 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/assets/image-C_nYvnc7.js                                0.60 kB\ndist/index.html                                              0.87 kB │ gzip:   0.39 kB\ndist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB\ndist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB\ndist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB\ndist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB\ndist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB\ndist/assets/flow-DIBhbuCG.css                               11.74 kB │ gzip:   2.20 kB\ndist/assets/index-CnQ_YfIP.css                              19.92 kB │ gzip:   5.76 kB\ndist/assets/rolldown-runtime-BLXQ4ufn.js                     0.77 kB │ gzip:   0.44 kB\ndist/assets/motion-BQklhveM.js                             149.73 kB │ gzip:  52.09 kB\ndist/assets/flow-BeB1za0G.js                               246.79 kB │ gzip:  84.71 kB\ndist/assets/index-CNbNYTWE.js                              428.48 kB │ gzip: 130.35 kB\ndist/assets/editing-CYbtoAWG.js                            440.17 kB │ gzip: 138.97 kB\n\n✓ built in 469ms\n",
+  "hypothesis": "Focused screenshots retained zoom after Esc; check active group camera restoration twice and two existing cards with a labeled two-way edge.",
+  "nextCapture": "016",
+  "nextArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "node",
+    "--input-type=module",
+    "-e",
+    "import {chromium,expect} from \"@playwright/test\"; import {preview} from \"vite\"; const server=await preview({preview:{host:\"127.0.0.1\",port:4176,strictPort:true}}),browser=await chromium.launch();\ntry{const outcomes=[];for(const repeat of [1,2]){const p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:\"reduce\"});p.setDefaultTimeout(4000);const errors=[];p.on(\"pageerror\",e=>errors.push(e.message));await p.goto(\"http://127.0.0.1:4176/\");await p.waitForSelector(\".welcome h1\");const key=k=>p.keyboard.press(k);const write=async(x,t)=>{await p.mouse.dblclick(x,320);await expect(p.locator(\".tiptap\")).toBeFocused();await p.keyboard.type(t);await key(\"Escape\");await expect(p.locator(\".tiptap\")).toHaveCount(0)};await write(400,\"Left\");await write(850,\"Right\");await p.getByTitle(\"Connect cards\").click();await p.getByLabel(\"Connect right\").first().hover();await p.mouse.down();await p.mouse.move(880,350,{steps:16});await p.mouse.up();await expect(p.locator(\".react-flow__edge\")).toHaveCount(1);await expect(p.locator(\"[data-card]\")).toHaveCount(2);await key(\"Escape\");const edge=p.locator(\".react-flow__edge-path\");const pt=await edge.evaluate(e=>{const p=e.getPointAtLength(e.getTotalLength()/2).matrixTransform(e.getScreenCTM());return [p.x,p.y]});await p.mouse.click(...pt);await p.getByLabel(\"Connection label\").fill(\"Tie\");await p.getByLabel(\"Direction\",{exact:true}).selectOption(\"both\");await p.getByText(\"Save\",{exact:true}).click();await expect(p.getByText(\"Saved locally\")).toBeVisible();await p.reload();await expect(p.locator(\".react-flow__edge\")).toHaveText(\"Tie\");await expect(edge).toHaveAttribute(\"marker-start\",/url/);await expect(edge).toHaveAttribute(\"marker-end\",/url/);console.log(\"Two existing notes, one labeled two-way connection after reload\",repeat);\nawait key(\"Meta+a\");await key(\"Meta+g\");await p.getByLabel(\"Group name\").fill(\"Radio\");await p.getByText(\"Save\",{exact:true}).click();await p.mouse.click(1250,120);await expect(p.getByText(\"Saved locally\")).toBeVisible();const view=()=>p.locator(\".react-flow__viewport\").evaluate(e=>e.style.transform);const before=await view();const row=p.locator(\"aside\").getByText(\"Radio\",{exact:true});await row.dblclick();await expect(p.getByText(\"Exit focus\")).toBeVisible();await expect(p.getByLabel(\"Reset zoom\")).not.toHaveText(\"100%\");const during=await view();await key(\"Escape\");await expect(p.getByText(\"Exit focus\")).toHaveCount(0);await expect(p.getByText(\"Saved locally\")).toBeVisible();await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))));const after=await view();console.log({repeat,before,during,after,errors});outcomes.push(before===after);if(repeat===1)await p.screenshot({path:\"docs/validation/screenshots/after-focus.png\"});await p.close()}expect(outcomes).toEqual([true,true])}finally{await browser.close();await server.close()}"
+  ]
+}

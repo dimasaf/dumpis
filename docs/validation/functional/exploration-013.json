@@ -1,0 +1,25 @@
+{
+  "observationCapture": "012",
+  "observationArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "node",
+    "--input-type=module",
+    "-e",
+    "import {fixture} from \"./src/testing/fixtures.ts\";import assert from \"node:assert/strict\";for(const [s,n,e,a] of [[\"Small\",100,150,20],[\"Medium\",500,700,50],[\"Large\",2000,3000,300],[\"Extreme\",10000,15000,1000]])for(const dense of [false,true]){const r=fixture(s,dense),ids=new Set(r.notes.map(x=>x.id));assert.deepEqual(r,fixture(s,dense));assert.deepEqual([r.seed,r.notes.length,ids.size,r.edges.length,r.images.length,r.images.filter(x=>x.embedded).length],[42,n,n,e,a,a/2]);assert(r.edges.every(x=>ids.has(x.source)&&ids.has(x.target)&&x.source!==x.target));assert(r.images.every(x=>ids.has(x.owner)));console.log(s,dense,n,e,a,r.notes.filter(x=>x.check).length,r.notes.filter(x=>x.text.length>100).length)}"
+  ],
+  "observed": "Small false 100 150 20 13 8\nSmall true 100 150 20 13 8\nMedium false 500 700 50 63 39\nMedium true 500 700 50 63 39\nLarge false 2000 3000 300 250 154\nLarge true 2000 3000 300 250 154\nExtreme false 10000 15000 1000 1250 769\nExtreme true 10000 15000 1000 1250 769\n",
+  "hypothesis": "Ensure short production-mode replay records one complete valid sample before running defaults.",
+  "nextCapture": "013",
+  "nextArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "run",
+    "benchmark"
+  ]
+}

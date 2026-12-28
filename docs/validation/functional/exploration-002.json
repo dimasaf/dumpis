@@ -1,0 +1,23 @@
+{
+  "observationCapture": "001",
+  "observationArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "ci"
+  ],
+  "observed": "\nadded 281 packages in 4s\n",
+  "hypothesis": "Clean install succeeded; check required and peer dependency resolution.",
+  "nextCapture": "002",
+  "nextArgv": [
+    "nix",
+    "shell",
+    "nixpkgs#nodejs_24",
+    "-c",
+    "npm",
+    "ls",
+    "--all"
+  ]
+}

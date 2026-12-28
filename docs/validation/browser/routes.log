@@ -1,0 +1,179 @@
+
+QA_DEADLINE {"guard":"qa-deadline","event":"started","version":1,"startedAt":"2026-12-23T06:06:22.244Z","deadlineAt":"2026-12-23T06:21:22.244Z","budgetMs":900000,"observedAt":"2026-12-23T06:06:35.666Z","remainingMs":886578,"expired":false}
+✓ 
+  about:blank
+[agent-browser] launched browser
+✓ Done
+✓ All thoughts
+  http://127.0.0.1:5173/
+✓ Done
+{
+  "dpr": 1,
+  "focus": null,
+  "font": "\"Geist Variable\", sans-serif",
+  "grid": "36px 36px",
+  "height": 836,
+  "loaded": [
+    "Geist Variable"
+  ],
+  "overflow": [
+    0,
+    -836
+  ],
+  "platform": "MacIntel",
+  "url": "/",
+  "width": 1882
+}
+✓ Screenshot saved to docs/validation/screenshots/1882-home-direct.png
+[warning] React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr
+%cYou can ignore this warning if you are subscribed. font-style: italic;
+✓ All thoughts
+  http://127.0.0.1:5173/capture
+✓ Done
+{
+  "dialog": {
+    "bottom": 517,
+    "height": 198,
+    "left": 621,
+    "right": 1261,
+    "top": 319,
+    "width": 640,
+    "x": 621,
+    "y": 319
+  },
+  "dpr": 1,
+  "focus": "Thought",
+  "font": "\"Geist Variable\", sans-serif",
+  "grid": "36px 36px",
+  "height": 836,
+  "loaded": [
+    "Geist Variable"
+  ],
+  "overflow": [
+    0,
+    -836
+  ],
+  "platform": "MacIntel",
+  "url": "/capture",
+  "width": 1882
+}
+✓ Screenshot saved to docs/validation/screenshots/1882-capture-direct.png
+[warning] React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr
+%cYou can ignore this warning if you are subscribed. font-style: italic;
+✓ Browser closed
+✓ 
+  about:blank
+[agent-browser] launched browser
+✓ Done
+✓ All thoughts
+  http://127.0.0.1:5173/
+✓ Done
+{
+  "dpr": 1,
+  "focus": null,
+  "font": "\"Geist Variable\", sans-serif",
+  "grid": "36px 36px",
+  "height": 900,
+  "loaded": [
+    "Geist Variable"
+  ],
+  "overflow": [
+    0,
+    -900
+  ],
+  "platform": "MacIntel",
+  "url": "/",
+  "width": 1440
+}
+✓ Screenshot saved to docs/validation/screenshots/1440-home-direct.png
+✓ All thoughts
+  http://127.0.0.1:5173/capture
+✓ Done
+{
+  "dialog": {
+    "bottom": 549,
+    "height": 198,
+    "left": 400,
+    "right": 1040,
+    "top": 351,
+    "width": 640,
+    "x": 400,
+    "y": 351
+  },
+  "dpr": 1,
+  "focus": "Thought",
+  "font": "\"Geist Variable\", sans-serif",
+  "grid": "36px 36px",
+  "height": 900,
+  "loaded": [
+    "Geist Variable"
+  ],
+  "overflow": [
+    0,
+    -900
+  ],
+  "platform": "MacIntel",
+  "url": "/capture",
+  "width": 1440
+}
+✓ Screenshot saved to docs/validation/screenshots/1440-capture-direct.png
+✓ Browser closed
+✓ 
+  about:blank
+[agent-browser] launched browser
+✓ Done
+✓ All thoughts
+  http://127.0.0.1:5173/
+✓ Done
+{
+  "dpr": 1,
+  "focus": null,
+  "font": "\"Geist Variable\", sans-serif",
+  "grid": "36px 36px",
+  "height": 768,
+  "loaded": [
+    "Geist Variable"
+  ],
+  "overflow": [
+    0,
+    -768
+  ],
+  "platform": "MacIntel",
+  "url": "/",
+  "width": 1024
+}
+✓ Screenshot saved to docs/validation/screenshots/1024-home-direct.png
+✓ All thoughts
+  http://127.0.0.1:5173/capture
+✓ Done
+{
+  "dialog": {
+    "bottom": 483,
+    "height": 198,
+    "left": 192,
+    "right": 832,
+    "top": 285,
+    "width": 640,
+    "x": 192,
+    "y": 285
+  },
+  "dpr": 1,
+  "focus": "Thought",
+  "font": "\"Geist Variable\", sans-serif",
+  "grid": "36px 36px",
+  "height": 768,
+  "loaded": [
+    "Geist Variable"
+  ],
+  "overflow": [
+    0,
+    -768
+  ],
+  "platform": "MacIntel",
+  "url": "/capture",
+  "width": 1024
+}
+✓ Screenshot saved to docs/validation/screenshots/1024-capture-direct.png
+✓ Browser closed
+
+QA_DEADLINE {"guard":"qa-deadline","event":"finished","observedAt":"2026-12-23T06:06:48.157Z","deadlineAt":"2026-12-23T06:21:22.244Z","timedOut":false,"exitCode":0}

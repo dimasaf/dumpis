@@ -1,0 +1,8 @@
+Small false 100 150 20 13 8
+Small true 100 150 20 13 8
+Medium false 500 700 50 63 39
+Medium true 500 700 50 63 39
+Large false 2000 3000 300 250 154
+Large true 2000 3000 300 250 154
+Extreme false 10000 15000 1000 1250 769
+Extreme true 10000 15000 1000 1250 769

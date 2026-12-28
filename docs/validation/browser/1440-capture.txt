@@ -1,0 +1,7 @@
+- dialog "Quick captureEscInboxSave" [ref=e20] clickable [onclick]
+  - button "Esc" [ref=e22]
+  - textbox "Thought" [ref=e21]
+  - button "Attach image" [ref=e23]
+  - combobox "Destination" [expanded=false, ref=e24]: Inbox
+    - option "Inbox" [selected, ref=e26]
+  - button "Save" [disabled, ref=e25]

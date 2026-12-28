@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { resolveObjectURL } from 'node:buffer'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { acquirePreview, previewStats } from '../editor/previewPool'
+import { acquirePreview, previewStats, previewTones } from '../editor/previewPool'
 import { repository } from '../storage/repository'
 import { base } from '../domain/model'
 
@@ -52,6 +52,7 @@ it('coalesces originals and keeps the URL alive until the last independent relea
   controller.abort()
   await expect(cancelled).rejects.toMatchObject({ name: 'AbortError' })
   const [first, second] = await Promise.all([a, b])
+  expect(previewTones('another-workspace').size).toBe(0)
   expect(first.url).toBe(second.url)
   first.release()
   first.release()

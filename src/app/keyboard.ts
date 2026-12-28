@@ -27,9 +27,12 @@ import {
   zoom,
 } from '../state/workspace'
 export function shortcuts() {
-  let pointer = center()
+  let pointer = center(),
+    buttons = 0,
+    holdingS = false
   const controller = new AbortController()
   function move(e: PointerEvent) {
+    buttons = e.buttons
     pointer = { x: e.clientX, y: e.clientY }
   }
   async function paste(e: ClipboardEvent) {
@@ -96,6 +99,26 @@ export function shortcuts() {
       if (!e.repeat) toggleControls()
     } else if (k === 'm') {
       if (!e.repeat) toggleMinimap()
+    } else if (k === 's' && !e.altKey && !e.shiftKey) {
+      if (
+        e.repeat ||
+        buttons ||
+        s.importing ||
+        e.target instanceof HTMLSelectElement ||
+        (e.target instanceof HTMLElement && e.target.isContentEditable)
+      )
+        return
+      const hovered = document.querySelector<HTMLElement>('[data-card]:hover')?.dataset.card
+      const card = hovered ? s.scene.nodes[hovered] : s.selected.size === 1 && selectedCards()[0]
+      if (
+        !card ||
+        card.payload.kind === 'portal' ||
+        (s.focus && card.groupId !== s.focus) ||
+        (s.loose && card.groupId)
+      )
+        return
+      holdingS = true
+      open({ serendipity: card, held: true })
     } else if (k === 'z' && !e.altKey) beginOverview()
     else if (k === 'delete' || k === 'backspace') erase()
     else if (k === 'f2' && s.active) {
@@ -114,14 +137,41 @@ export function shortcuts() {
   }
   document.addEventListener('keydown', key)
   const { signal } = controller
+  // Combine can focus the editor before the shortcut key is released.
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (holdingS && e.repeat && e.key.toLowerCase() === 's') {
+        e.preventDefault()
+        e.stopPropagation()
+      }
+    },
+    { signal, capture: true },
+  )
   window.addEventListener(
     'keyup',
     (e) => {
       if (e.key.toLowerCase() === 'z') endOverview(pointer)
+      if (e.key.toLowerCase() === 's') {
+        holdingS = false
+        const { panel } = get()
+        if (typeof panel === 'object' && panel.held) open()
+      }
     },
     { signal },
   )
-  window.addEventListener('blur', () => endOverview(), { signal })
+  window.addEventListener(
+    'blur',
+    () => {
+      buttons = 0
+      holdingS = false
+      endOverview()
+      if (typeof get().panel === 'object') open()
+    },
+    { signal },
+  )
+  for (const type of ['pointerdown', 'pointerup', 'pointercancel'] as const)
+    window.addEventListener(type, move, { signal, capture: true })
   window.addEventListener('resize', () => endOverview(), { signal })
   window.addEventListener('pointermove', move)
   document.addEventListener('paste', paste)
