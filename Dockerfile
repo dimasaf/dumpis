@@ -1,7 +1,8 @@
-FROM oven/bun:1.4.5 AS dependencies
+FROM oven/bun:1.4.5-slim AS dependencies
 WORKDIR /app
 COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile --production
+RUN bun install --frozen-lockfile --production \
+    && rm -rf /root/.bun/install/cache
 
 FROM node:24-bookworm-slim AS build
 COPY --from=dependencies /usr/local/bin/bun /usr/local/bin/bun
