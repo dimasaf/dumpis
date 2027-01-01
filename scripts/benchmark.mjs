@@ -87,7 +87,7 @@ async function run(size, layout, warm) {
   const dataset = media ? await seedMedia(page, plan) : { notes: plan.notes.length }
   if (!media)
     await page.evaluate(async (rows) => {
-      const request = indexedDB.open('loosely')
+      const request = indexedDB.open(sessionStorage.getItem('loosely-guest') || 'loosely')
       const db = await new Promise((resolve) => (request.onsuccess = () => resolve(request.result)))
       const tx = db.transaction(['nodes', 'settings'], 'readwrite')
       const prefs = tx.objectStore('settings').get('local')

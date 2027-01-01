@@ -123,7 +123,7 @@ async function changedNodes(page) {
         request.onsuccess = () => resolve(request.result)
         request.onerror = () => reject(request.error)
       })
-    const db = await read(indexedDB.open('loosely'))
+    const db = await read(indexedDB.open(sessionStorage.getItem('loosely-guest') || 'loosely'))
     try {
       const nodes = await read(db.transaction('nodes').objectStore('nodes').getAll())
       return nodes.filter((n) => n.rev !== 1).map(({ id, rev, x, y }) => ({ id, rev, x, y }))

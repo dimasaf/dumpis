@@ -5,7 +5,7 @@ export async function seedMedia(page, plan) {
         req.onsuccess = () => resolve(req.result)
         req.onerror = () => reject(req.error)
       })
-    const db = await request(indexedDB.open('loosely'))
+    const db = await request(indexedDB.open(sessionStorage.getItem('loosely-guest') || 'loosely'))
     try {
       const { activeWorkspaceId: workspaceId, lastCanvasId: canvasId } = await request(
         db.transaction('settings').objectStore('settings').get('local'),

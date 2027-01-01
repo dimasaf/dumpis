@@ -43,6 +43,7 @@ const offlineShell: Plugin = {
 
 export default defineConfig({
   plugins: [react(), tailwind(), offlineShell],
+  server: { proxy: { '/api': `http://127.0.0.1:${process.env.PORT || 3000}` } },
   build: {
     rolldownOptions: {
       output: {

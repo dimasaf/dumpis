@@ -1,6 +1,8 @@
 # dumpis
 
-**dumpis** is a local-first spatial notebook for desktop browsers. Double-click the canvas to start writing, drop in images and draw connections between ideas. Your notebook lives in your browser. No account, server database or sample content. This is a development build.
+**dumpis** is a local-first spatial notebook for desktop browsers. Double-click the canvas to start writing, drop in images and draw connections between ideas. No account required. This is a development build.
+
+**New guest notebooks last for one tab session.** Reloading that tab keeps your work. A fresh guest tab starts empty. Before closing, choose **Export ZIP** or, on an account-enabled host, **Sign in & save** and wait for **Synced**. Keep a ZIP for unsent drafts. Existing local notebooks still reopen in the same browser profile and origin; signing in does not upload them automatically.
 
 ## Serendipity
 
@@ -33,7 +35,7 @@ Open the URL printed by Vite. Use the same browser profile and origin each time.
 2. Drag a card to move it. Select it and drag the short handle near the bottom of its right edge to resize it. The dots at the side midpoints start connections. Drag one onto a card or into empty space.
 3. Drag the background to pan. Scroll to zoom. Use Shift + drag to select an area. Press F to frame the selection or Shift + 1 for all notes.
 4. Press Ctrl / Cmd + G to group a selection. Double-click a group in the sidebar to focus. Esc returns. Ctrl / Cmd + K opens search. Press ? on the canvas for shortcuts.
-5. Wait for “Saved locally” and reload. Undo and redo are session-local. The workspace, camera, sidebar preference and unsent capture draft are durable.
+5. Let the local save finish and reload **the same tab**. The workspace, camera, sidebar preference and unsent capture draft return. Undo and redo do not.
 6. Open `/capture` or press Ctrl / Cmd + Shift + Space. Type a thought or URL, or paste or attach an image. Enter sends it to Unplaced. To route it to a group, type `#`, choose with ↑ / ↓, press Enter to accept and Enter again to save. Shift + Enter adds a line. Esc closes suggestions first, then keeps the draft for later. Choose **Place** in Unplaced to move an item onto the canvas.
 7. Choose **Attach image** while editing a note to insert a local file at the cursor. Use **Remove image from note** on the image to remove it while editing. You can also paste an image into a note or onto the canvas. Select an image card and choose **Edit caption** or **Move into note…**. Select a note with images and choose **Manage images** to change the width or caption, or **Move to canvas**. Double-click an image to view the original; Esc closes it. Moving an image reuses its local file.
 8. Click a connection to label it, change the arrow direction or remove the line. When merging an image into an existing note, its connections follow it. A direct line between the two disappears. Undo restores the card and its lines together.
@@ -44,11 +46,21 @@ Open the URL printed by Vite. Use the same browser profile and origin each time.
 12. Drag near another card to align edges, centers or gaps. Hold Alt / Option for free movement. Select two or more cards and choose **More actions → Tidy up** or search for **Tidy up**. Flow follows connections left to right, Tree starts from the main idea and Grid uses reading order. Undo restores the whole selection.
 13. Use **Hide controls** or **Show controls** in Search, or press H. Controls also fade after four seconds of inactivity; move the pointer or press a key to bring them back. Press M for the minimap. Click a point or use the arrow keys on the map to move there. Hold Z for an overview, point where you want to go and release Z. Esc cancels. Use **Previous view** and **Next view** in Search, or Ctrl / Cmd + [ and ], to retrace camera moves without undoing edits. Camera history is per canvas and lasts until reload.
 
+## Accounts and sync
+
+On a [self-hosted server](docs/05-Accounts-and-Sync.md#self-hosting), sign in with verified email and password or Google if configured. Keep the guest tab open through verification and upload. **Sign in & save** adds this tab’s work as a separate workspace. If the transfer fails, retry or export a ZIP before closing.
+
+Use **Account and sync → Workspace** to switch notebooks. **Upload local notebook** copies an existing notebook into the account and leaves the original on this device.
+
+**Saved on this device** is not **Synced**. Offline edits wait for reconnection. Turning off sync keeps your local copy and stops transfers on this device; it does not delete the server copy. Before signing out, finish syncing or export any work you want to keep, including drafts.
+
+To delete **all** account workspaces and originals, export each workspace you want to keep first. Choose **Delete account**, sign in again as the same user, type `DELETE` and confirm within five minutes. This revokes sessions and removes live data immediately. External backups follow the host’s retention policy.
+
 ## Offline and recovery
 
 Use `bun run build` followed by `bun run preview` to try offline mode. The development server does not install the offline cache. Open **Backup and restore** next to **Ungrouped notes**, or find it with Ctrl / Cmd + K. Wait for **Available offline** before disconnecting. Both `/` and `/capture` can then reopen on the same origin. Close all tabs after saves finish to pick up a waiting update.
 
-- **Export ZIP** saves the workspace, Unplaced, original images and any unsent draft. Keep a copy outside the browser. It is not encrypted.
+- **Export ZIP** saves the workspace, Unplaced, original images and any unsent draft. Keep a copy outside the browser. It is not encrypted. Guest snapshots and restored guest workspaces share the tab’s lifetime; offline readiness does not make them permanent.
 - **Choose backup…** checks the ZIP and shows counts without changing the current workspace. Review them, then choose **Restore** to open the restored copy. Use **Return to previous workspace** to switch back. Save any work in other tabs first, and reload them after the switch.
 - Keep the exported ZIP intact. Version 1 accepts unmodified archives up to 256 MiB, 32 MiB per JSON file and 10,000 images. Allow extra local space for the restored copy and previews. Restore is not a merge.
 - If a group disappears during capture, choose **Use Unplaced** and save. If storage fills up, keep the tab open, free space and retry. Rescue JSON does not include image bytes.
@@ -77,7 +89,9 @@ bun run preview
 
 Use `bun run test` to run Vitest, not Bun's built-in `bun test`. If a system Chromium is available at `/usr/bin/chromium`, the test runner uses it. The browser suite starts a preview on port 4174 and refreshes screenshots in [docs/screens](docs/screens). Use `bun run e2e --trace on` for local traces. View the saved interaction trace with `bunx playwright show-trace docs/performance/write-reload-trace.zip`.
 
-Deploy the contents of `dist/` to the root of an HTTPS static host. Rewrite `/capture` to `/index.html` with HTTP 200. A redirects file is included for hosts that honor it. For other hosts configure the same fallback. Never open the HTML via file URLs.
+For guest and existing local use only, deploy `dist/` to the root of an HTTPS static host. Rewrite `/capture` to `/index.html` with HTTP 200. A redirects file is included for hosts that honor it. For other hosts configure the same fallback. Never open the HTML via file URLs.
+
+For accounts, follow the [self-hosting guide](docs/05-Accounts-and-Sync.md#self-hosting). One Bun application serves the UI and API against your existing PostgreSQL instance. The guide covers Docker, local development, Google sign-in, mail delivery and database recovery.
 
 ## Performance
 
@@ -98,7 +112,9 @@ Run `bun run benchmark:search` for five measured search runs per size and layout
 
 ## Local data and limitations
 
-Clearing site data, using private browsing or losing the profile can erase the notebook, including snapshots, the previous workspace and the offline cache. No content is sent to a service. Opening a saved external link navigates to that destination.
+Clearing site data, using private browsing or losing the profile can erase local work, including pending edits, snapshots and the offline cache. Closing a guest tab is not secure erasure: browser session restore may reopen it. Opening a saved external link navigates to that destination.
+
+Guest and existing local content stay on the device unless you choose to transfer them. Sync sends account workspace content and original images to the host. It is not end-to-end encrypted. Read the [privacy and storage limits](docs/05-Accounts-and-Sync.md#privacy-and-storage-limits) before opting in.
 
 Read the [progress report](docs/implementation-status.md), [architecture decisions](docs/architecture-decisions.md) and [roadmap](docs/04-Development-Roadmap.md) for scope.
 

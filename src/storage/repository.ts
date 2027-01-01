@@ -44,7 +44,11 @@ export class Repository extends Dexie {
   private lastSnapshot?: string
   snapshotFailed = false
   revisions = new Map<string, number>()
-  constructor(name = 'loosely') {
+  changed?: () => void
+  constructor(
+    name = 'loosely',
+    readonly privateCache = false,
+  ) {
     super(name)
     this.version(1).stores({
       workspaces: 'id,updatedAt',
@@ -68,11 +72,19 @@ export class Repository extends Dexie {
             row.rev ??= 1
           }),
       )
+    if (privateCache) this.version(3).stores({ pending: 'id', sync: 'id' })
+  }
+  async markChanged(id: string) {
+    if (!this.privateCache) return
+    await this.table('pending').put({ id, operationId: uid() })
+    if (this.changed) Dexie.currentTransaction!.on('complete', this.changed)
   }
   async load() {
     return this.transaction('rw', this.tables, async () => {
       let prefs: Preferences = await this.table('settings').get('local')
       if (!prefs) {
+        if (this.privateCache && (await this.table('workspaces').count()))
+          throw Error('Choose an account workspace before opening it.')
         const w = uid(),
           id = uid()
         const root: Canvas = {
@@ -91,6 +103,7 @@ export class Repository extends Dexie {
         await this.table('workspaces').add({ ...base(w, w), rootCanvasId: id, schemaVersion: 1 })
         await this.table('canvases').add(root)
         await this.table('settings').add(prefs)
+        await this.markChanged(w)
       }
       const w = prefs.activeWorkspaceId
       const workspace = await this.table('workspaces').get(w)
@@ -137,7 +150,16 @@ export class Repository extends Dexie {
     const { workspaceId, id } = item
     const saved = await this.transaction(
       'rw',
-      ['captures', 'workspaces', 'settings', 'assets', 'groups', 'canvases', item.table],
+      [
+        'captures',
+        'workspaces',
+        'settings',
+        'assets',
+        'groups',
+        'canvases',
+        item.table,
+        ...(this.privateCache ? ['pending'] : []),
+      ],
       async () => {
         await this.active(workspaceId)
         const ledger = this.table('captures')
@@ -159,6 +181,7 @@ export class Repository extends Dexie {
           createdAt: item.createdAt,
         })
         await this.table('workspaces').update(workspaceId, { draft: undefined })
+        await this.markChanged(workspaceId)
         return true
       },
     )
@@ -200,9 +223,18 @@ export class Repository extends Dexie {
     const files = attachments.size ? await encodeAssets(this, attachments) : attachments
     await this.transaction(
       'rw',
-      [...tables, 'settings', ...(attachments.size ? ['assets'] : [])],
+      [
+        ...tables,
+        'settings',
+        ...(attachments.size ? ['assets'] : []),
+        ...(this.privateCache ? ['pending'] : []),
+      ],
       async () => {
-        if (cmd.length) await this.active((cmd[0].after ?? cmd[0].before)!.workspaceId)
+        if (cmd.length) {
+          const id = (cmd[0].after ?? cmd[0].before)!.workspaceId
+          await this.active(id)
+          await this.markChanged(id)
+        }
         for (const asset of files) await this.table('assets').add({ ...asset, managed: true })
         for (const { before, after } of cmd) {
           const row = (after ?? before)!
@@ -307,7 +339,7 @@ export class Repository extends Dexie {
   async collectOrphans() {
     await this.transaction(
       'rw',
-      ['nodes', 'inbox', 'assets', 'settings', 'snapshots'],
+      ['nodes', 'inbox', 'assets', 'settings', 'snapshots', ...(this.privateCache ? ['sync'] : [])],
       async () => {
         const prefs: Preferences | undefined = await this.table('settings').get('local')
         if (!prefs) return
@@ -316,6 +348,17 @@ export class Repository extends Dexie {
         const keys = await assets.where('workspaceId').equals(workspaceId).primaryKeys()
         if (!keys.length) return
         const unused = new Set(keys.map(([, id]) => id))
+        if (this.privateCache) {
+          const sync = await this.table('sync').get(workspaceId)
+          for (const asset of sync?.flight?.snapshot.assets ?? []) unused.delete(asset.id)
+        } else {
+          await this.table('settings')
+            .where('profile')
+            .startsWith('transfer:')
+            .each((ticket) => {
+              for (const asset of ticket.flight.snapshot.assets) unused.delete(asset.id)
+            })
+        }
         for (const table of ['nodes', 'inbox'])
           await this.table(table)
             .where('workspaceId')
@@ -341,4 +384,7 @@ export class Repository extends Dexie {
     )
   }
 }
-export const repository = new Repository()
+export let repository = new Repository()
+export function useRepository(db: Repository) {
+  repository = db
+}

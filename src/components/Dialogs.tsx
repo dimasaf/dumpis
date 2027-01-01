@@ -24,6 +24,7 @@ import {
 import { Palette } from './Controls'
 import { Capture } from './Capture'
 import { Backup } from './Backup'
+import { Account } from './Account'
 import { ImageActions } from './ImageActions'
 import { Search } from './Search'
 import { Serendipity } from './Serendipity'
@@ -190,6 +191,7 @@ export function Dialogs() {
   if (typeof panel === 'object')
     return <Serendipity ref={ref} source={panel.serendipity} held={panel.held} close={close} />
   const names = {
+    account: 'Account and sync',
     group: groupEdit ? 'Edit group' : 'Create group',
     pack: 'Move to subcanvas',
     unpack: 'Unpack subcanvas',
@@ -208,6 +210,7 @@ export function Dialogs() {
   return (
     <dialog
       key={panel}
+      aria-label={names[panel]}
       className={'panel dialog ' + panel}
       ref={ref}
       onCancel={(e) => {
@@ -230,6 +233,7 @@ export function Dialogs() {
       {(panel === 'pack' || panel === 'unpack') && <SubcanvasForm unpack={panel === 'unpack'} />}
       {panel === 'capture' && <Capture close={close} />}
       {panel === 'backup' && <Backup close={close} />}
+      {panel === 'account' && <Account />}
       {panel === 'images' && first && <ImageActions card={first} close={close} />}
       {panel === 'inbox' && <InboxPanel />}
       {panel === 'line' && <LineForm />}

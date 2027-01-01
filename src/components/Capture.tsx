@@ -14,6 +14,8 @@ import {
 import { queue } from '../storage/queue'
 import { storeImage } from '../editor/images'
 import { Button } from './Controls'
+import { SessionBadge } from './SessionBadge'
+import { useSession } from '../account/session'
 
 function update(change: Partial<Draft>) {
   const { canvas, draft: old } = get()
@@ -52,6 +54,7 @@ function destination(draft: Draft): Card | Inbox {
   return { ...card, canvasId: group.canvasId, ...vacant(card, index, members) }
 }
 export function Capture({ close }: { close: () => void }) {
+  const mode = useSession((s) => s.mode)
   const groups = Object.values(useBoard((s) => s.graph.groups))
   const draft = useBoard((s) => s.draft),
     { target, text, image } = draft
@@ -234,6 +237,10 @@ export function Capture({ close }: { close: () => void }) {
           <ArrowBendDownLeftIcon />
         </button>
       </footer>
+      {mode === 'guest' && <SessionBadge />}
+      {mode === 'account' && (
+        <p className="muted mt-2">Unsent drafts stay on this device and are not synced.</p>
+      )}
     </>
   )
 }

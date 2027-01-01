@@ -8,6 +8,7 @@ import { packArchive, unpackArchive } from '../storage/archive'
 import { listSnapshots, readSnapshot } from '../storage/snapshots'
 import { download, exportContent, useExport } from './ContentExport'
 import type { Format } from '../export/content'
+import { useSession } from '../account/session'
 
 async function archive(input: Blob | Snapshot, signal: AbortSignal) {
   signal.throwIfAborted()
@@ -30,6 +31,7 @@ async function archive(input: Blob | Snapshot, signal: AbortSignal) {
 }
 type LocalCopy = Awaited<ReturnType<typeof listSnapshots>>[number]
 export function Backup({ close }: { close: () => void }) {
+  const mode = useSession((s) => s.mode)
   const [copies, setCopies] = useState<LocalCopy[]>([])
   const [source, setSource] = useState('')
   const exporting = useExport((s) => !!s.controller)
@@ -147,8 +149,11 @@ export function Backup({ close }: { close: () => void }) {
             </>
           )}
           <p className="muted">
-            Restore switches workspaces. Your current workspace stays on this device so you can
-            switch back.
+            Restore switches workspaces. You can switch back.
+            {mode === 'guest' && ' Both workspaces disappear when you close this tab.'}
+            {mode === 'account' &&
+              stage !== 'previous' &&
+              ' This creates a new private workspace that will upload when sync is enabled.'}
           </p>
           <footer>
             <button disabled={!!busy} onClick={() => preview(undefined)}>
@@ -171,6 +176,7 @@ export function Backup({ close }: { close: () => void }) {
                   : 'Preparing offline access…'}
           </p>
           <p>
+            {mode === 'guest' && 'Guest · Notes disappear when you close this tab. '}
             Save a copy outside this browser. The ZIP includes your notes, original images, unplaced
             captures and any unsent draft. It is not encrypted.
           </p>
@@ -254,8 +260,9 @@ export function Backup({ close }: { close: () => void }) {
           <section className="grid gap-2 border-t border-white/10 pt-3">
             <h2>Local snapshots</h2>
             <p className="muted">
-              Up to seven days with changes. Clearing browser data removes these copies. Save a ZIP
-              elsewhere regularly.
+              {mode === 'guest'
+                ? 'These copies are temporary too. Export a ZIP before closing this tab.'
+                : 'Up to seven days with changes. Clearing browser data removes these copies. Save a ZIP elsewhere regularly.'}
             </p>
             {repository.snapshotFailed && (
               <p role="alert">

@@ -28,10 +28,12 @@ import type { SearchHit } from '../domain/search'
 export { spatial }
 import { blankDraft, Conflict, repository, type Draft } from '../storage/repository'
 import { queue, type Status } from '../storage/queue'
+import { prepareSession, startSession } from '../account/session'
 import { assetIds } from '../domain/images'
 import type { Intent, Tool } from '../renderers/contract'
 
 type Panel =
+  | 'account'
   | 'search'
   | 'inbox'
   | 'capture'
@@ -124,11 +126,19 @@ export function hydrate({
     panel: location.pathname === '/capture' ? 'capture' : undefined,
   })
 }
+export function hasWork() {
+  const { graph, draft } = get()
+  if (draft.text || draft.image || draft.target) return true
+  for (const table of [graph.nodes, graph.inbox, graph.groups])
+    for (const key in table) if (table[key]) return true
+  return false
+}
 export async function start() {
   try {
+    await prepareSession()
     if (navigator.locks) {
       // A shared lock lives as long as this tab's history, drafts and pending writes.
-      const name = 'loosely-asset-history'
+      const name = repository.name + '-asset-history'
       await navigator.locks.request(name, { ifAvailable: true }, async (lock) => {
         if (lock) await repository.collectOrphans()
       })
@@ -143,10 +153,11 @@ export async function start() {
     }
     hydrate(await repository.load())
     if ('BroadcastChannel' in window) {
-      channel = new BroadcastChannel('loosely-commits')
+      channel = new BroadcastChannel(repository.name + '-commits')
       channel.onmessage = () => set({ remote: true })
       queue.publish = () => channel?.postMessage('changed')
     }
+    startSession()
     window.addEventListener('pagehide', () => void queue.flush())
     window.addEventListener('blur', () => void queue.flush())
     document.addEventListener('visibilitychange', () => {

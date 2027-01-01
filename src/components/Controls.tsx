@@ -58,6 +58,8 @@ import {
   zoom,
 } from '../state/workspace'
 import { link, useEditing } from '../editor/Content'
+import { SessionBadge } from './SessionBadge'
+import { useSession } from '../account/session'
 import { storeImage } from '../editor/images'
 import { queue } from '../storage/queue'
 import { Breadcrumbs } from './Subcanvas'
@@ -436,6 +438,8 @@ function CardBar() {
   )
 }
 export function SaveState() {
+  const panel = useBoard((s) => s.panel)
+  const mode = useSession((s) => s.mode)
   const status = useBoard((s) => (s.savingCapture ? 'Saving…' : s.status)),
     importing = useBoard((s) => s.importing),
     remote = useBoard((s) => s.remote)
@@ -471,9 +475,16 @@ export function SaveState() {
         <>
           Changes in another tab <button onClick={() => location.reload()}>Reload</button>
         </>
-      ) : visible ? (
+      ) : status === 'Saving…' ? (
         status
+      ) : visible && mode !== 'account' ? (
+        mode === 'guest' ? (
+          'Saved in this tab'
+        ) : (
+          status
+        )
       ) : null}
+      {!panel && <SessionBadge />}
     </div>
   )
 }

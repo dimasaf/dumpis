@@ -73,7 +73,7 @@ async function capture(page, count) {
         req.onsuccess = () => resolve(req.result)
         req.onerror = () => reject(req.error)
       })
-    const db = await read(indexedDB.open('loosely'))
+    const db = await read(indexedDB.open(sessionStorage.getItem('loosely-guest') || 'loosely'))
     try {
       const rows = await read(db.transaction('inbox').objectStore('inbox').getAll())
       return rows.map(({ payload }) => payload.doc.content[0].content[0].text)

@@ -23,8 +23,8 @@ export function snapshot(db: Repository, id: string): Promise<Snapshot> {
 }
 
 // Call inside the export or daily snapshot transaction. Keep draft binaries in storage format.
-export async function readWorkspace(db: Repository, id: string) {
-  const prefs = await db.active(id)
+export async function readWorkspace(db: Repository, id: string, lastCanvasId?: string) {
+  lastCanvasId ??= (await db.active(id)).lastCanvasId
   const { rootCanvasId, draft }: { rootCanvasId: string; draft?: Draft } = await db
     .table('workspaces')
     .get(id)
@@ -52,7 +52,7 @@ export async function readWorkspace(db: Repository, id: string) {
   return {
     graph,
     rootCanvasId,
-    lastCanvasId: graph.canvases[prefs.lastCanvasId]?.id ?? rootCanvasId,
+    lastCanvasId: graph.canvases[lastCanvasId]?.id ?? rootCanvasId,
     draft,
     ids: [...ids],
     captures,
@@ -91,6 +91,7 @@ export async function activateBackup(db: Repository, current: string, data?: Sna
         .table('assets')
         .bulkAdd(assets.map((asset) => ({ ...asset, workspaceId, managed: true })))
       await db.table('captures').bulkAdd(data.captures.map((row) => ({ ...row, workspaceId })))
+      await db.markChanged(workspaceId)
     }
     const next = await db.table('workspaces').get(workspaceId)
     await db.table('workspaces').update(current, { lastCanvasId: prefs.lastCanvasId })
