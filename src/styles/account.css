@@ -54,6 +54,22 @@
   outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
+.registration-password {
+  display: grid;
+  row-gap: 4px;
+}
+.registration-password input,
+.registration-password button {
+  grid-area: 2 / 1;
+}
+.dialog.account .registration-password input:not([hidden]) {
+  padding-right: 42px;
+  min-width: 0;
+}
+.registration-password button {
+  place-self: center end;
+  margin-right: 4px;
+}
 .account .account-choice {
   justify-content: center;
   gap: 8px;

@@ -147,11 +147,15 @@ svg {
   width: 232px;
   max-height: min(80dvh, calc(100dvh - 64px));
   display: flex;
-  flex-direction: column-reverse;
-  gap: 8px;
+  flex-direction: column;
 }
 .side.collapsed {
   width: auto;
+}
+.sidebar-dock {
+  position: fixed;
+  bottom: 20px;
+  left: calc(var(--tools-center) + var(--tools-width) / 2 + 8px);
 }
 .sidebar-sections {
   display: flex;
@@ -317,12 +321,14 @@ main:has(.react-flow__node.dragging) [data-drop-group]:hover {
   position: fixed;
   bottom: 20px;
 }
-.tools,
 .exit {
   left: 50%;
   translate: -50% 0;
 }
 .tools {
+  left: var(--tools-center);
+  translate: -50% 0;
+  width: var(--tools-width);
   gap: 10px;
   padding: 7px 10px;
 }
@@ -420,6 +426,8 @@ kbd {
   }
 }
 .canvas-controls {
+  --tools-width: 232px;
+  --tools-center: min(50%, 100% - var(--tools-width) / 2 - 102px);
   transition: opacity var(--speed);
 }
 .canvas-controls.idle:not(:has(:focus-visible)) {
@@ -953,6 +961,15 @@ footer {
     left: 12px;
     bottom: 140px;
     max-height: calc(100dvh - 164px);
+  }
+}
+@media (max-width: 349px) {
+  .canvas-controls {
+    --tools-width: 202px;
+  }
+  .tools {
+    gap: 4px;
+    padding-inline: 7px;
   }
 }
 @media (max-width: 660px) {
