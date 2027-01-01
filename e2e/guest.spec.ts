@@ -5,6 +5,41 @@ import { legacy } from './legacy'
 
 const warning = 'Guest · Notes disappear when you close this tab'
 
+test('registration checks length and confirmation before submitting', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await page.getByRole('button', { name: 'Email and password' }).click()
+  const confirm = page.getByLabel('Confirm password', { exact: true })
+  await expect(confirm).toHaveCount(0)
+  const create = page.getByRole('button', { name: 'Create account' })
+  await create.click()
+  await page.getByLabel('Email', { exact: true }).fill('reader@example.com')
+  const password = page.getByLabel('Password', { exact: true })
+  await password.fill('1234567')
+  await confirm.fill('1234567')
+  await create.click()
+  const error = page.locator('dialog [role=alert]')
+  await expect(error).toHaveText('Password must be at least 8 characters.')
+  await page.getByRole('button', { name: 'Show password', exact: true }).click()
+  await expect(password).toHaveAttribute('type', 'text')
+  await expect(password).toHaveValue('1234567')
+  await expect(confirm).toHaveAttribute('type', 'password')
+  await page.getByRole('button', { name: 'Hide password' }).click()
+  await page.getByRole('button', { name: 'Show password confirmation' }).click()
+  await expect(password).toHaveAttribute('type', 'password')
+  await expect(confirm).toHaveAttribute('type', 'text')
+  await password.fill('12345678')
+  await expect(error).toHaveCount(0)
+  await create.click()
+  await expect(error).toHaveText('Passwords do not match.')
+  await confirm.fill('12345678')
+  const signup = page.waitForRequest('**/api/auth/sign-up/email')
+  await create.click()
+  const body = (await signup).postDataJSON()
+  expect(body.password).toBe('12345678')
+  expect(body).not.toHaveProperty('confirmPassword')
+})
+
 test('guest reload, capture and ZIP preserve the originals without sharing with a fresh tab', async ({
   page,
   context,
