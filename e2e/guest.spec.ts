@@ -75,7 +75,7 @@ test('guest reload, capture and ZIP preserve the originals without sharing with 
   const peer = await opened
   await expect(peer.getByLabel('Thought', { exact: true })).toHaveValue('')
   await peer.keyboard.press('Escape')
-  await expect(peer.locator('main h1')).toBeVisible()
+  await expect(peer.locator('section.welcome')).toBeVisible()
   await peer.close()
   await draft.press('Enter')
   await expect(page.locator('dialog')).toHaveCount(0)
@@ -96,7 +96,7 @@ test('guest reload, capture and ZIP preserve the originals without sharing with 
   await page.close()
   const fresh = await context.newPage()
   await fresh.goto('/')
-  await expect(fresh.locator('main h1')).toBeVisible()
+  await expect(fresh.locator('section.welcome')).toBeVisible()
   await fresh.getByTitle('Backup and restore').click()
   await fresh
     .locator('dialog input[type=file]')
@@ -112,7 +112,7 @@ test('switching between an existing local notebook and a guest tab never shares 
   page,
 }) => {
   await page.goto('/')
-  await expect(page.locator('main h1')).toBeVisible()
+  await expect(page.locator('section.welcome')).toBeVisible()
   await legacy(page)
   await page.mouse.dblclick(350, 300)
   await expect(page.locator('.tiptap')).toBeFocused()

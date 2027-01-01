@@ -34,7 +34,7 @@ test('both routes reopen and save text and images without a network', async ({
   expect((await page.reload())?.fromServiceWorker()).toBe(true)
   await expect(page).toHaveTitle(onlineTitle)
   await expect(shell).toHaveAttribute('data-offline', 'ready')
-  await expect(page.locator('main h1')).toBeVisible()
+  await expect(page.locator('section.welcome')).toBeVisible()
   expect(
     await page.evaluate(async () => (await document.fonts.load('14px "Geist Variable"')).length),
   ).toBeGreaterThan(0)
@@ -74,5 +74,5 @@ test('an incomplete cache never enables offline readiness', async ({ page, conte
   await context.route('**/index.html', (route) => route.abort())
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('data-offline', 'failed')
-  await expect(page.locator('main h1')).toBeVisible()
+  await expect(page.locator('section.welcome')).toBeVisible()
 })

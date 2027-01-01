@@ -3,7 +3,7 @@ import { legacy } from './legacy'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('main h1')).toBeVisible()
+  await expect(page.locator('section.welcome')).toBeVisible()
 })
 async function write(page: Page, x: number, text: string) {
   await page.mouse.dblclick(x, 300)
@@ -118,7 +118,7 @@ test('another tab cannot reclaim a deleted image still held by undo', async ({
   await saved(p)
   const peer = await context.newPage()
   await peer.goto('/')
-  await expect(peer.locator('main h1')).toBeVisible()
+  await expect(peer.locator('section.welcome')).toBeVisible()
   expect(await ids(peer)).toHaveLength(1)
   await peer.close()
   await p.keyboard.press('ControlOrMeta+z')

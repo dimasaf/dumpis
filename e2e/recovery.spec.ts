@@ -129,14 +129,14 @@ test('legacy notebook: link a photo, group, capture, reopen offline, search, res
     bad[60] ^= 1
     await picker.setInputFiles({ name: 'bad.zip', mimeType: 'application/zip', buffer: bad })
     await expect(dest.getByRole('alert')).toContainText('has not changed')
-    await expect(dest.locator('main h1')).toBeVisible()
+    await expect(dest.locator('section.welcome')).toBeVisible()
     await picker.setInputFiles({
       name: 'backup.zip',
       mimeType: 'application/zip',
       buffer: original,
     })
     await expect(dest.getByText(/4 cards · 2 connections · 2 groups/)).toBeVisible()
-    await expect(dest.locator('main h1')).toBeVisible()
+    await expect(dest.locator('section.welcome')).toBeVisible()
     await dest.getByRole('button', { name: 'Restore', exact: true }).click()
     await expect(dest.locator('aside').getByText('Character Design')).toBeVisible()
     const restored = unzipSync(await backup(dest))
@@ -150,7 +150,7 @@ test('legacy notebook: link a photo, group, capture, reopen offline, search, res
     await dest.getByTitle('Backup and restore').click()
     await dest.getByText('Return to previous workspace').click()
     await dest.getByRole('button', { name: 'Restore', exact: true }).click()
-    await expect(dest.locator('main h1')).toBeVisible()
+    await expect(dest.locator('section.welcome')).toBeVisible()
   } finally {
     await fresh.close()
   }

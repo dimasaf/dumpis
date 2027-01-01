@@ -19,7 +19,7 @@ const positions = (p: Page) =>
 
 test.beforeEach(async ({ page: p }) => {
   await p.goto('/')
-  await expect(p.locator('main h1')).toBeVisible()
+  await expect(p.locator('section.welcome')).toBeVisible()
   await write(p, 360, 200, 'First')
 })
 for (const layout of ['Flow', 'Tree', 'Grid'])

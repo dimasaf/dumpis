@@ -16,7 +16,7 @@ for (const [width, height] of [
     }
     await page.setViewportSize({ width, height })
     await page.goto('/')
-    await expect(page.locator('aside')).toHaveCSS('width', '232px')
+    await expect(page.locator('.sidebar-sections')).toHaveCSS('width', '232px')
     await expect(page.locator('.surface')).toHaveCSS('background-size', '36px 36px')
     await snapshot('empty')
     const x = Math.round(width * 0.29),

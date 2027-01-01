@@ -22,7 +22,7 @@ async function drag(p: Page, x: number, y: number, dx: number, dy: number) {
 }
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('main h1')).toBeVisible()
+  await expect(page.locator('section.welcome')).toBeVisible()
 })
 test('controls fade at idle, wake on input, and can stay hidden through Search', async ({
   page: p,
