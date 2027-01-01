@@ -236,7 +236,7 @@ test('checklist, bullet, italic, inline code, strike and link round trip', async
   await expect(c.locator('a')).toHaveAttribute('href', 'https://example.org')
   await expect(c.locator('a')).toHaveText('Radio')
   await expect(c.locator('input[type=checkbox]')).toHaveCount(1)
-  await expect(c).toHaveCSS('background-color', 'rgb(100, 83, 49)')
+  await expect(c).toHaveCSS('background-color', 'color(srgb 0.392157 0.32549 0.192157 / 0.68)')
   await expect(c.locator('li').first()).toHaveText('List')
 })
 test('IME composition and a pointer pan retain the editor and caret', async ({ page: p }) => {

@@ -69,8 +69,14 @@ test('legacy notebook: link a photo, group, capture, reopen offline, search, res
   await p.getByLabel('Group name').fill('Music Player')
   await p.getByLabel('Main idea').selectOption({ label: 'What if it felt like an old radio?' })
   await p.locator('dialog .save').click()
-  await expect(question).toHaveCSS('background-color', 'rgb(57, 69, 83)')
-  await expect(p.locator('article.image')).toHaveCSS('background-color', 'rgb(50, 50, 54)')
+  await expect(question).toHaveCSS(
+    'background-color',
+    'color(srgb 0.223529 0.270588 0.32549 / 0.68)',
+  )
+  await expect(p.locator('article.image')).toHaveCSS(
+    'background-color',
+    'color(srgb 0.196078 0.196078 0.211765 / 0.68)',
+  )
   await p.mouse.click(1220, 480)
   await p.locator('aside').getByTitle('Create group').click()
   await p.getByLabel('Group name').fill('Character Design')
