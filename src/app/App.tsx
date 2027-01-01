@@ -65,8 +65,7 @@ function Canvas() {
       <Labels />
       {empty && (
         <section className="welcome">
-          <h1>What’s on your mind?</h1>
-          <p>Double-click anywhere to start a note.</p>
+          <p>Jot down everything on your mind.</p>
         </section>
       )}
       {!hidden ? (

@@ -2,7 +2,6 @@ import { expect, test, type Page } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByText('What’s on your mind?')).toBeVisible()
 })
 
 async function note(page: Page, x: number, y: number, text: string) {
