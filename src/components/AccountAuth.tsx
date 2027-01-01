@@ -1,9 +1,37 @@
 import { useEffect, useRef, useState } from 'react'
-import { EnvelopeSimpleIcon, GoogleLogoIcon } from '@phosphor-icons/react'
+import { EnvelopeSimpleIcon, EyeIcon, EyeSlashIcon, GoogleLogoIcon } from '@phosphor-icons/react'
 import { auth, currentAccount, VerificationRequired } from '../account/auth'
 import type { Account } from '../../shared/sync'
 
 type Step = 'choose' | 'google' | 'login' | 'register' | 'verify' | 'forgot' | 'sent'
+
+function RegistrationPassword({ confirm = false }) {
+  const [visible, show] = useState(false)
+  const name = confirm ? 'confirmPassword' : 'password'
+  const Icon = visible ? EyeSlashIcon : EyeIcon
+  return (
+    <div className="registration-password">
+      <label htmlFor={name}>{confirm ? 'Confirm password' : 'Password'}</label>
+      <input
+        id={name}
+        name={name}
+        required
+        type={visible ? 'text' : 'password'}
+        autoComplete="new-password"
+        maxLength={128}
+        placeholder={confirm ? undefined : 'At least 8 characters'}
+      />
+      <button
+        type="button"
+        className="icon"
+        aria-label={`${visible ? 'Hide' : 'Show'} ${confirm ? 'password confirmation' : 'password'}`}
+        onClick={() => show(!visible)}
+      >
+        <Icon size={18} aria-hidden />
+      </button>
+    </div>
+  )
+}
 
 type Props = {
   owner?: Pick<Account, 'id' | 'email'>
@@ -114,7 +142,12 @@ export function AccountAuth({ owner, onSuccess }: Props) {
           key={step}
           onSubmit={(event) => {
             event.preventDefault()
-            const password = String(new FormData(event.currentTarget).get('password'))
+            const data = new FormData(event.currentTarget)
+            const password = String(data.get('password'))
+            if (registration) {
+              if (password.length < 8) return report('Password must be at least 8 characters.')
+              if (password !== data.get('confirmPassword')) return report('Passwords do not match.')
+            }
             void run(async () => {
               if (forgot) {
                 await auth('request-password-reset', {
@@ -150,7 +183,13 @@ export function AccountAuth({ owner, onSuccess }: Props) {
               onChange={(e) => setEmail(e.target.value)}
             />
           </label>
-          {!forgot && (
+          {registration && (
+            <div className="account-stack" onInput={() => report('')}>
+              <RegistrationPassword />
+              <RegistrationPassword confirm />
+            </div>
+          )}
+          {step === 'login' && (
             <label>
               Password
               <input
@@ -158,10 +197,9 @@ export function AccountAuth({ owner, onSuccess }: Props) {
                 required
                 type="password"
                 name="password"
-                autoComplete={registration ? 'new-password' : 'current-password'}
+                autoComplete="current-password"
                 minLength={8}
                 maxLength={128}
-                placeholder={registration ? 'At least 8 characters' : undefined}
               />
             </label>
           )}
