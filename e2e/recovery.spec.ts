@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { unzipSync } from 'fflate'
+import { legacy } from './legacy'
 
 async function ready(p: Page) {
   await expect(p.locator('html')).toHaveAttribute('data-offline', 'ready', { timeout: 10000 })
@@ -25,7 +26,7 @@ async function backup(p: Page) {
   return file
 }
 
-test('clean profile journey: link a photo, group, capture, reopen offline, search, restore a ZIP into an empty profile and roll back', async ({
+test('legacy notebook: link a photo, group, capture, reopen offline, search, restore a ZIP into an empty profile and roll back', async ({
   page: p,
   context,
   browser,
@@ -34,6 +35,7 @@ test('clean profile journey: link a photo, group, capture, reopen offline, searc
   test.setTimeout(50000)
   await p.goto('/')
   await ready(p)
+  await legacy(p)
   await p.mouse.dblclick(385, 280)
   await expect(p.locator('.tiptap')).toBeFocused()
   await p.keyboard.type('What if it felt like an old radio?')
@@ -154,6 +156,7 @@ test('a disappearing target offers Unplaced, and a failed ledger write leaves th
 }) => {
   await p.goto('/')
   await ready(p)
+  await legacy(p)
   await p.getByTitle('Create group').click()
   await p.getByLabel('Group name').fill('Dials')
   await p.locator('dialog .save').click()

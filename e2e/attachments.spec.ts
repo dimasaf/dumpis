@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { legacy } from './legacy'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
@@ -23,7 +24,7 @@ async function saved(page: Page) {
 }
 async function ids(page: Page) {
   return page.evaluate(async () => {
-    const req = indexedDB.open('loosely')
+    const req = indexedDB.open(sessionStorage.getItem('loosely-guest') || 'loosely')
     const { promise, resolve, reject } = Promise.withResolvers<IDBValidKey[]>()
     req.onsuccess = () => {
       const assets = req.result.transaction('assets').objectStore('assets').getAllKeys()
@@ -110,6 +111,7 @@ test('another tab cannot reclaim a deleted image still held by undo', async ({
   page: p,
   context,
 }) => {
+  await legacy(p)
   await upload(p)
   await p.keyboard.press('Delete')
   await expect(p.locator('article')).toHaveCount(0)
@@ -231,7 +233,7 @@ test('a curve crossing the viewport remains editable with neither card mounted',
   await saved(p)
   // Place both endpoints well outside overscan in this isolated workspace.
   await p.evaluate(async () => {
-    const req = indexedDB.open('loosely')
+    const req = indexedDB.open(sessionStorage.getItem('loosely-guest') || 'loosely')
     const { promise, resolve, reject } = Promise.withResolvers<void>()
     req.onsuccess = () => {
       const tx = req.result.transaction('nodes', 'readwrite')

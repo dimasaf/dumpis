@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { legacy } from './legacy'
 const editor = '.tiptap'
 const card = 'article[data-card]'
 const saved = async (p: Page) => {
@@ -283,11 +284,12 @@ test('quota failure keeps a draft and supports retry', async ({ page: p }) => {
   await expect(p.getByText('Retry', { exact: true })).toBeVisible()
   await expect(p.locator(card)).toHaveText('Do not lose this')
   await p.getByText('Retry', { exact: true }).click()
-  await expect(p.getByText('Saved locally')).toBeVisible()
+  await expect(p.getByText('Saved in this tab')).toBeVisible()
   await p.reload()
   await expect(p.locator(card)).toHaveText('Do not lose this')
 })
 test('two tabs keep both edits as independent notes', async ({ page: p, context }) => {
+  await legacy(p)
   await write(p, 420, 360, 'Base')
   await saved(p)
   const second = await context.newPage()
